@@ -49,6 +49,8 @@ export const accountInput = z.object({
   openingBalance: z.preprocess((v) => (v === '' || v == null ? 0 : v), signedAmount),
   openingBalanceDate: isoDate,
   includeInNetWorth: z.boolean().default(true),
+  /** Warna kartu untuk institusi yang tidak dikenali (palet Sage spectrum). */
+  color: z.preprocess((v) => (v === '' || v == null ? undefined : v), z.enum(['lavender', 'sky', 'amber', 'teal', 'rose', 'peach', 'lime', 'periwinkle']).optional()),
 })
 
 export const adjustBalanceInput = z.object({

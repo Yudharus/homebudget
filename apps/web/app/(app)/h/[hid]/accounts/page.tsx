@@ -8,6 +8,7 @@ import { AccountCarousel } from '@/components/organisms/accounts/AccountCarousel
 import { AddAccountSheet } from '@/components/organisms/accounts/AccountForms'
 import { createAccount } from '@/lib/actions/accounts'
 import { getAccounts, getHousehold, getTotals } from '@/lib/data'
+import { matchInstitution } from '@/lib/institution-brands'
 
 export const metadata = { title: 'Accounts' }
 
@@ -18,10 +19,11 @@ export default async function AccountsPage({ params, searchParams }: { params: P
   const active = accounts.filter((a) => a.is_active)
   const inactive = accounts.filter((a) => !a.is_active)
   const today = todayIn(household.timezone)
+  const customInstitutions = [...new Set(accounts.map((a) => a.institution).filter((i): i is string => !!i && !matchInstitution(i)))]
   return (
     <div className="space-y-6">
       <SectionHeader as="h1" icon={<Wallet />} iconClass="text-cat-lavender" title="Rekening & dompet" description="Saldo dihitung dari saldo awal + semua mutasi yang tidak dibatalkan."
-        action={<AddAccountSheet householdId={hid} today={today} action={createAccount} defaultOpen={welcome === '1' && accounts.length === 0} />} />
+        action={<AddAccountSheet householdId={hid} today={today} action={createAccount} defaultOpen={welcome === '1' && accounts.length === 0} customInstitutions={customInstitutions} />} />
       {welcome === '1' && (
         <Alert tone="success" title={`${household.name} siap dipakai`}>
           Kategori bawaan sudah dibuat. Langkah berikutnya: tambahkan rekening beserta saldo awalnya.

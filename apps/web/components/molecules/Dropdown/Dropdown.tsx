@@ -2,7 +2,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import * as Popover from '@radix-ui/react-popover'
 import { Drawer } from 'vaul'
-import { Check, ChevronDown, Search } from 'lucide-react'
+import { Check, ChevronDown, Plus, Search } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { useInSheet } from '@/lib/sheet-context'
 import { useMediaQuery } from '@/lib/use-media-query'
@@ -44,6 +44,8 @@ export function Dropdown({
   disabled,
   submitOnChange,
   className,
+  onCreate,
+  createLabel = 'Tambah baru',
 }: {
   id?: string
   name?: string
@@ -59,6 +61,9 @@ export function Dropdown({
   disabled?: boolean
   submitOnChange?: boolean
   className?: string
+  /** Tampilkan tombol tambah di bawah daftar. Menerima teks pencarian saat ini (bisa kosong). */
+  onCreate?: (query: string) => void
+  createLabel?: string
 }) {
   const autoId = useId()
   const baseId = id ?? autoId
@@ -179,6 +184,14 @@ export function Dropdown({
         })}
         {!filtered.length && <li role="presentation" className="px-3 py-6 text-center text-body-sm text-ink-muted">Tidak ada yang cocok.</li>}
       </ul>
+      {onCreate && (
+        <button type="button"
+          onClick={() => { const q = query.trim(); setOpen(false); onCreate(q) }}
+          className="mt-1 flex h-11 shrink-0 items-center gap-2 rounded-sm border-t border-line px-3 text-left text-label text-primary-ink hover:bg-bg-300 md:h-10">
+          <Plus aria-hidden size={16} strokeWidth={2} />
+          <span className="truncate">{query.trim() ? `${createLabel}: “${query.trim()}”` : createLabel}</span>
+        </button>
+      )}
     </div>
   )
 

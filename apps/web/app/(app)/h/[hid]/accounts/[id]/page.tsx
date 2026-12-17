@@ -15,7 +15,7 @@ import { adjustBalance, deleteAccount, updateAccount } from '@/lib/actions/accou
 import { voidTransaction } from '@/lib/actions/transactions'
 import { getAccounts, getCategories, getHousehold } from '@/lib/data'
 import { accountCardColor, categoryStyleMap } from '@/lib/category-colors'
-import { cardBrand } from '@/lib/institution-brands'
+import { cardBrand, matchInstitution } from '@/lib/institution-brands'
 import { AccountCard } from '@/components/molecules/AccountCard'
 import { listTransactions } from '@/lib/transactions'
 import { createClient } from '@/lib/supabase/server'
@@ -81,7 +81,8 @@ export default async function AccountDetailPage({ params, searchParams }: { para
           </section>
           <section className={card}>
             <h2 className="mb-3 flex items-center gap-2 text-h3"><Settings2 aria-hidden size={18} className="text-cat-periwinkle" /> Pengaturan rekening</h2>
-            <AccountSettingsForm householdId={hid} account={account} action={updateAccount} deleteAction={deleteAccount} />
+            <AccountSettingsForm householdId={hid} account={account} action={updateAccount} deleteAction={deleteAccount}
+              customInstitutions={[...new Set(balances.map((b) => b.institution).filter((i): i is string => !!i && !matchInstitution(i)))]} />
           </section>
         </aside>
       </div>

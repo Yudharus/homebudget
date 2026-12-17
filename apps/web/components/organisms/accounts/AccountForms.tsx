@@ -1,6 +1,6 @@
 'use client'
 import { useActionState, useEffect, useState } from 'react'
-import { Building2, CalendarDays, PenLine, Plus, StickyNote } from 'lucide-react'
+import { CalendarDays, PenLine, Plus, StickyNote } from 'lucide-react'
 import { accountTypeLabel } from '@homebudget/shared/labels'
 import { formatRupiah } from '@homebudget/shared/rupiah'
 import { Button } from '@/components/atoms/Button'
@@ -16,16 +16,17 @@ import { FormStatus } from '@/components/molecules/FormStatus'
 import { Sheet } from '@/components/molecules/Sheet'
 import { SubmitButton } from '@/components/molecules/SubmitButton'
 import { initialState, type ActionState } from '@/lib/actions/result'
+import { InstitutionPicker } from './InstitutionPicker'
 
 type Action = (s: ActionState, fd: FormData) => Promise<ActionState>
 
-const INSTITUTIONS = ['BCA', 'Mandiri', 'BRI', 'BNI', 'Jago', 'SeaBank', 'Wise', 'GoPay', 'OVO', 'DANA', 'ShopeePay']
 
-export function AddAccountSheet({ householdId, today, action, defaultOpen = false }: { householdId: string; today: string; action: Action; defaultOpen?: boolean }) {
+export function AddAccountSheet({ householdId, today, action, defaultOpen = false, customInstitutions = [] }: { householdId: string; today: string; action: Action; defaultOpen?: boolean; customInstitutions?: string[] }) {
   const [open, setOpen] = useState(defaultOpen)
+  const [accountType, setAccountType] = useState<AccountType>('bank')
   const [state, formAction] = useActionState(action, initialState)
   const [key, setKey] = useState(0)
-  useEffect(() => { if (state.ok) { setOpen(false); setKey((k) => k + 1) } }, [state])
+  useEffect(() => { if (state.ok) { setOpen(false); setKey((k) => k + 1); setAccountType('bank') } }, [state])
   const e = state.errors ?? {}
   return (
     <Sheet open={open} onOpenChange={setOpen} title="Tambah rekening" description="Saldo awal dicatat per tanggal tertentu. Transaksi sebelum tanggal itu ditolak agar saldo tidak terhitung ganda."
@@ -35,16 +36,12 @@ export function AddAccountSheet({ householdId, today, action, defaultOpen = fals
         <Field label="Nama rekening" htmlFor="acc-name" hint="Contoh: BCA Suami, Cash, GoPay" error={e.name}>
           <Input leadingIcon={PenLine} id="acc-name" name="name" required maxLength={60} />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="Jenis" htmlFor="acc-type" error={e.accountType}>
-            <Dropdown id="acc-type" name="accountType" label="Jenis rekening" defaultValue="bank"
-              options={(Object.keys(accountTypeLabel) as AccountType[]).map((v) => ({ value: v, label: accountTypeLabel[v], icon: iconEl(accountIcons[v]) }))} />
-          </Field>
-          <Field label="Institusi" htmlFor="acc-inst" hint="Opsional." error={e.institution}>
-            <Input leadingIcon={Building2} id="acc-inst" name="institution" list="institutions" maxLength={60} />
-            <datalist id="institutions">{INSTITUTIONS.map((i) => <option key={i} value={i} />)}</datalist>
-          </Field>
-        </div>
+        <InstitutionPicker id="acc-inst" customInstitutions={customInstitutions} error={e.institution}
+          onKindChange={(k) => setAccountType((t) => (t === 'credit_card' && k === 'bank' ? t : k))} />
+        <Field label="Jenis" htmlFor="acc-type" error={e.accountType}>
+          <Dropdown id="acc-type" name="accountType" label="Jenis rekening" value={accountType} onValueChange={(v) => setAccountType(v as AccountType)}
+            options={(Object.keys(accountTypeLabel) as AccountType[]).map((v) => ({ value: v, label: accountTypeLabel[v], icon: iconEl(accountIcons[v]) }))} />
+        </Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Saldo awal" htmlFor="acc-open" error={e.openingBalance}>
             <AmountField id="acc-open" name="openingBalance" allowNegative invalid={!!e.openingBalance} />
@@ -61,9 +58,10 @@ export function AddAccountSheet({ householdId, today, action, defaultOpen = fals
   )
 }
 
-export function AccountSettingsForm({ householdId, account, action, deleteAction }: {
+export function AccountSettingsForm({ householdId, account, action, deleteAction, customInstitutions = [] }: {
   householdId: string
-  account: { id: string; name: string; institution: string | null; is_active: boolean; include_in_net_worth: boolean }
+  account: { id: string; name: string; institution: string | null; color?: string | null; is_active: boolean; include_in_net_worth: boolean }
+  customInstitutions?: string[]
   action: Action
   deleteAction: Action
 }) {
@@ -74,14 +72,10 @@ export function AccountSettingsForm({ householdId, account, action, deleteAction
       <form action={formAction} className="space-y-4">
         <input type="hidden" name="householdId" value={householdId} />
         <input type="hidden" name="accountId" value={account.id} />
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Nama" htmlFor="set-name" error={state.errors?.name}>
-            <Input leadingIcon={PenLine} id="set-name" name="name" defaultValue={account.name} required maxLength={60} />
-          </Field>
-          <Field label="Institusi" htmlFor="set-inst">
-            <Input leadingIcon={Building2} id="set-inst" name="institution" defaultValue={account.institution ?? ''} maxLength={60} />
-          </Field>
-        </div>
+        <Field label="Nama" htmlFor="set-name" error={state.errors?.name}>
+          <Input leadingIcon={PenLine} id="set-name" name="name" defaultValue={account.name} required maxLength={60} />
+        </Field>
+        <InstitutionPicker id="set-inst" defaultInstitution={account.institution} defaultColor={account.color} customInstitutions={customInstitutions} />
         <Checkbox name="isActive" defaultChecked={account.is_active} label="Rekening aktif" hint="Rekening nonaktif tidak bisa dipakai untuk transaksi baru, riwayatnya tetap ada." />
         <Checkbox name="includeInNetWorth" defaultChecked={account.include_in_net_worth} label="Hitung di Net Worth" />
         <FormStatus state={state} />

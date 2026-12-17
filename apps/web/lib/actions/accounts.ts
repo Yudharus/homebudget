@@ -5,6 +5,8 @@ import { accountInput, adjustBalanceInput } from '@homebudget/shared/schemas'
 import { createClient } from '@/lib/supabase/server'
 import { type ActionState, dbError, invalid, success, formBool, formStr } from './result'
 
+const CARD_COLORS = ['lavender', 'sky', 'amber', 'teal', 'rose', 'peach', 'lime', 'periwinkle']
+
 export async function createAccount(_: ActionState, fd: FormData): Promise<ActionState> {
   const parsed = accountInput.safeParse({
     householdId: formStr(fd, 'householdId'),
@@ -14,6 +16,7 @@ export async function createAccount(_: ActionState, fd: FormData): Promise<Actio
     openingBalance: formStr(fd, 'openingBalance'),
     openingBalanceDate: formStr(fd, 'openingBalanceDate'),
     includeInNetWorth: formBool(fd.get('includeInNetWorth')),
+    color: formStr(fd, 'color'),
   })
   if (!parsed.success) return invalid(parsed.error)
   const v = parsed.data
@@ -26,6 +29,7 @@ export async function createAccount(_: ActionState, fd: FormData): Promise<Actio
     opening_balance: v.openingBalance,
     opening_balance_date: v.openingBalanceDate,
     include_in_net_worth: v.includeInNetWorth,
+    color: v.color ?? null,
   })
   if (error) return dbError(error)
   revalidatePath(`/h/${v.householdId}`, 'layout')
@@ -42,7 +46,8 @@ export async function updateAccount(_: ActionState, fd: FormData): Promise<Actio
     .from('accounts')
     .update({
       name,
-      institution: (formStr(fd, 'institution') ?? '').trim() || null,
+      institution: (formStr(fd, 'institution') ?? '').trim().slice(0, 60) || null,
+      color: CARD_COLORS.includes(formStr(fd, 'color') ?? '') ? formStr(fd, 'color') : null,
       include_in_net_worth: formBool(fd.get('includeInNetWorth')),
       is_active: formBool(fd.get('isActive')),
     })
