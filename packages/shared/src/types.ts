@@ -42,6 +42,9 @@ export interface AccountBalance {
   include_in_net_worth: boolean
   opening_balance: number
   current_balance: number
+  /** Dari tabel accounts (bukan view). */
+  color?: string | null
+  sort_order?: number
 }
 
 export interface Category {

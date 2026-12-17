@@ -36,14 +36,21 @@ export const getMember = cache(async (hid: string) => {
 
 export const getAccounts = cache(async (hid: string) => {
   const supabase = await createClient()
-  const { data, error } = await supabase
-    .from('v_account_balances')
-    .select('account_id, household_id, name, account_type, institution, is_active, include_in_net_worth, opening_balance, current_balance')
-    .eq('household_id', hid)
-    .order('is_active', { ascending: false })
-    .order('name')
+  const [{ data, error }, { data: extra }] = await Promise.all([
+    supabase
+      .from('v_account_balances')
+      .select('account_id, household_id, name, account_type, institution, is_active, include_in_net_worth, opening_balance, current_balance')
+      .eq('household_id', hid)
+      .order('is_active', { ascending: false })
+      .order('name'),
+    // Warna & urutan tidak ada di view saldo; diambil dari tabel accounts.
+    supabase.from('accounts').select('id, color, sort_order').eq('household_id', hid),
+  ])
   if (error) throw error
-  return (data ?? []) as AccountBalance[]
+  const meta = new Map((extra ?? []).map((a) => [a.id as string, a]))
+  return ((data ?? []) as AccountBalance[])
+    .map((a) => ({ ...a, color: (meta.get(a.account_id)?.color as string | null) ?? null, sort_order: Number(meta.get(a.account_id)?.sort_order ?? 0) }))
+    .sort((x, y) => Number(y.is_active) - Number(x.is_active) || x.sort_order - y.sort_order || x.name.localeCompare(y.name))
 })
 
 export const getTotals = cache(async (hid: string) => {

@@ -57,6 +57,9 @@ export const subCategoryColorKey = (c: { color?: string | null }, parent: { colo
   isColor(c.color) ? c.color : categoryColorKey(parent)
 
 export const accountColorKey = (a: { color?: string | null; name: string }): CategoryColor => (isColor(a.color) ? a.color : hashColor(a.name))
+/** Rekening tunai tanpa warna pilihan memakai sage. */
+export const accountCardColor = (a: { color?: string | null; name: string; account_type: string }): CategoryColor | 'sage' =>
+  isColor(a.color) ? a.color : a.account_type === 'cash' ? 'sage' : hashColor(a.name)
 
 export type CategoryStyle = { icon: string; color: CategoryColor; kind: CategoryKind }
 

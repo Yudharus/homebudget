@@ -14,7 +14,9 @@ import { TransactionList } from '@/components/organisms/transactions/Transaction
 import { adjustBalance, deleteAccount, updateAccount } from '@/lib/actions/accounts'
 import { voidTransaction } from '@/lib/actions/transactions'
 import { getAccounts, getCategories, getHousehold } from '@/lib/data'
-import { accountColorKey, categoryStyleMap, colorClass } from '@/lib/category-colors'
+import { accountCardColor, categoryStyleMap } from '@/lib/category-colors'
+import { cardBrand } from '@/lib/institution-brands'
+import { AccountCard } from '@/components/molecules/AccountCard'
 import { listTransactions } from '@/lib/transactions'
 import { createClient } from '@/lib/supabase/server'
 
@@ -36,19 +38,30 @@ export default async function AccountDetailPage({ params, searchParams }: { para
   return (
     <div className="space-y-6">
       <Link href={`/h/${hid}/accounts`} className="inline-flex items-center gap-1 text-label text-ink-muted hover:text-ink"><ChevronLeft size={16} aria-hidden /> Rekening</Link>
-      <div className={card}>
-        <div className="flex flex-wrap items-center gap-3">
-          <span aria-hidden className={`inline-flex h-11 min-w-11 items-center justify-center rounded-md px-2 text-label font-bold tracking-wide ${colorClass[accountColorKey(account)].tile}`}>{monogram(account.institution) ?? (() => { const I = accountIcons[account.account_type as keyof typeof accountIcons]; return <I size={20} strokeWidth={1.75} /> })()}</span>
-          <h1 className="text-h1">{account.name}</h1>
-          <Badge className="gap-1">{(() => { const I = accountIcons[account.account_type as keyof typeof accountIcons]; return <I aria-hidden size={14} /> })()}{accountTypeLabel[account.account_type as keyof typeof accountTypeLabel]}</Badge>
-          {!account.is_active && <Badge tone="warning">Nonaktif</Badge>}
+      <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
+        <AccountCard
+          name={account.name}
+          institution={account.institution}
+          typeLabel={accountTypeLabel[account.account_type as keyof typeof accountTypeLabel]}
+          typeIcon={accountIcons[account.account_type as keyof typeof accountIcons]}
+          mono={monogram(account.institution)}
+          balance={balance}
+          inactive={!account.is_active}
+          brand={cardBrand({ institution: account.institution, name: account.name, accountType: account.account_type,
+            color: accountCardColor({ name: account.name, color: account.color, account_type: account.account_type }) })}
+          className="shadow-2"
+        />
+        <div className={`${card} space-y-1`}>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-h1">{account.name}</h1>
+            {!account.is_active && <Badge tone="warning">Nonaktif</Badge>}
+          </div>
+          <p className="overline-label pt-2">Saldo saat ini</p>
+          <Money value={balance} direction={balance < 0 ? 'auto' : 'neutral'} className="text-display" />
+          <p className="text-caption text-ink-subtle">
+            Saldo awal <Money value={account.opening_balance} muted /> per {formatDateLong(account.opening_balance_date)}
+          </p>
         </div>
-        {account.institution && <p className="text-body-sm text-ink-muted">{account.institution}</p>}
-        <p className="mt-4 overline-label">Saldo saat ini</p>
-        <Money value={balance} direction={balance < 0 ? 'auto' : 'neutral'} className="text-display" />
-        <p className="mt-1 text-caption text-ink-subtle">
-          Saldo awal <Money value={account.opening_balance} muted /> per {formatDateLong(account.opening_balance_date)}
-        </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">

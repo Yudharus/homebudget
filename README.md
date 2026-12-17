@@ -148,6 +148,10 @@ Menjalankan ulang aman: data household admin dihapus lalu dibuat ulang, akun lai
 - **Glass container** (tokens v4): kartu memakai utility `surface`, navigasi `surface-nav`, sheet/menu `surface-sheet`.
   Di mode terang permukaannya kaca semi-transparan (blur, kilau tepi atas, bayangan lembut) di atas latar bergradasi
   spektrum yang samar, sehingga batas kartu terlihat jelas. Di mode gelap nilainya padat, sama seperti sebelumnya.
+- **Kartu rekening** (`AccountCard`): rekening tampil sebagai kartu ATM (rasio 1,586:1) dengan warna khas institusi
+  (BCA, Mandiri, BRI, BNI, BSI, Jago, GoPay, OVO, DANA, ShopeePay, dll. di `lib/institution-brands.ts`). Tidak memakai
+  logo atau desain kartu asli (merek dagang bank); identitas lewat warna + monogram, teks ≥ 4,5:1. Institusi yang tidak
+  dikenali memakai warna rekening dari palet Sage spectrum.
 
 ## Penyesuaian terhadap spesifikasi
 
