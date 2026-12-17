@@ -32,7 +32,7 @@ export default async function AccountDetailPage({ params, searchParams }: { para
   const balance = Number(balances.find((b) => b.account_id === id)?.current_balance ?? 0)
   const { rows, hasNext } = await listTransactions(hid, { accountId: id, includeVoided: true, page, pageSize: 25 })
   const today = todayIn(household.timezone)
-  const card = 'rounded-lg border border-line bg-bg-100 p-5'
+  const card = 'rounded-lg surface p-5'
   return (
     <div className="space-y-6">
       <Link href={`/h/${hid}/accounts`} className="inline-flex items-center gap-1 text-label text-ink-muted hover:text-ink"><ChevronLeft size={16} aria-hidden /> Rekening</Link>

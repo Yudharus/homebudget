@@ -57,7 +57,7 @@ export default async function BudgetsPage({ params, searchParams }: { params: Pr
   const ruleCategories = categories.filter((c) => !c.parent_id && !c.is_archived && c.kind !== 'income').map((c) => ({ id: c.id, name: c.name, kind: c.kind, icon: categoryIconKey(c), color: categoryColorKey(c) }))
   const styles = categoryStyleMap(categories)
   const donut = rows.filter((r) => !r.parent_id).map((r) => ({ name: r.category_name, value: Number(r.planned_amount), color: styles[r.category_id] ? colorVar(styles[r.category_id].color) : undefined })).sort((a, b) => b.value - a.value)
-  const card = 'rounded-lg border border-line bg-bg-100'
+  const card = 'rounded-lg surface'
 
   return (
     <div className="space-y-6">

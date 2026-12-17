@@ -20,7 +20,7 @@ export function Sheet({ open, onOpenChange, title, description, children, trigge
         <Drawer.Overlay className="fixed inset-0 z-40 bg-scrim" />
         <Drawer.Content
           aria-describedby={description ? undefined : undefined}
-          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[92dvh] w-full max-w-lg flex-col rounded-t-xl border border-line bg-bg-200 shadow-sheet outline-none"
+          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[92dvh] w-full max-w-lg flex-col rounded-t-xl surface-sheet shadow-sheet outline-none"
         >
           <div aria-hidden className="mx-auto mt-3 h-1 w-10 shrink-0 rounded-full bg-line-strong" />
           <div className="px-5 pt-3 pb-1">

@@ -13,7 +13,7 @@ export const metadata = { title: 'Settings' }
 export default async function SettingsPage({ params }: { params: Promise<{ hid: string }> }) {
   const { hid } = await params
   const [household, member] = await Promise.all([getHousehold(hid), getMember(hid)])
-  const card = 'rounded-lg border border-line bg-bg-100 p-5 space-y-4'
+  const card = 'rounded-lg surface p-5 space-y-4'
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <SectionHeader as="h1" icon={<Settings />} iconClass="text-primary-ink" title="Pengaturan" />

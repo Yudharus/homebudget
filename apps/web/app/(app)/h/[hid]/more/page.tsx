@@ -20,7 +20,7 @@ export default async function MorePage({ params }: { params: Promise<{ hid: stri
       {groups.map((g) => (
         <section key={g.title} className="space-y-2">
           <p className="overline-label px-1">{g.title}</p>
-          <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-bg-100">
+          <ul className="divide-y divide-line overflow-hidden rounded-lg surface">
             {g.items.map((it) => {
               const Icon = it.icon
               const inner = (

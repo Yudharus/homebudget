@@ -16,7 +16,7 @@ export function AccountChip({ name, typeIcon: TypeIcon, typeLabel, mono, tileCla
   className?: string
 }) {
   return (
-    <div className={cn('flex min-w-0 flex-col gap-4 rounded-lg border border-line bg-bg-100 p-4 transition-colors', inactive && 'opacity-60', className)}>
+    <div className={cn('flex min-w-0 flex-col gap-4 rounded-lg surface p-4 transition-colors', inactive && 'opacity-60', className)}>
       <div className="flex items-start justify-between gap-2">
         <span aria-hidden className={cn('inline-flex h-9 min-w-9 items-center justify-center rounded-md px-2 text-label font-bold tracking-wide', tileClass)}>
           {mono ?? <TypeIcon size={18} strokeWidth={1.75} />}

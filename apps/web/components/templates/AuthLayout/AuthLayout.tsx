@@ -6,7 +6,7 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
     <div className="flex min-h-dvh items-center justify-center px-4 py-10">
       <div className="w-full max-w-md space-y-6">
         <div className="flex items-center justify-between"><Logo /><ThemeToggle /></div>
-        <div className="overflow-hidden rounded-xl border border-line bg-bg-100">
+        <div className="overflow-hidden rounded-xl surface">
           <div aria-hidden className="flex h-1.5">
             {['bg-primary', 'bg-cat-sky', 'bg-cat-lavender', 'bg-cat-rose', 'bg-cat-peach', 'bg-cat-amber', 'bg-cat-lime', 'bg-cat-teal'].map((c) => <span key={c} className={`flex-1 ${c}`} />)}
           </div>

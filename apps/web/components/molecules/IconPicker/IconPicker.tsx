@@ -13,7 +13,7 @@ export function IconPicker({ name, options, defaultValue, label }: {
   return (
     <fieldset>
       <legend className="mb-1.5 text-label text-ink-muted">{label}</legend>
-      <div className="grid max-h-44 grid-cols-8 gap-1.5 overflow-y-auto rounded-md border border-line bg-bg-100 p-2 sm:grid-cols-10">
+      <div className="grid max-h-44 grid-cols-8 gap-1.5 overflow-y-auto rounded-md surface p-2 sm:grid-cols-10">
         {options.map((o) => (
           <label key={o.key} title={o.key}
             className={cn(

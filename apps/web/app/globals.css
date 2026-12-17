@@ -36,3 +36,35 @@
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
 }
+
+/* Permukaan (glass). Gelap: padat seperti sebelumnya. Terang: kaca semi-transparan + blur + kilau tepi. */
+@utility surface {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+@utility surface-nav {
+  background-color: var(--glass-nav);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+@utility surface-sheet {
+  background-color: var(--glass-sheet);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+
+/* Latar mode terang: gradasi spektrum yang samar, agar efek kaca terlihat. */
+@layer base {
+  [data-theme='light'] body {
+    background-image:
+      radial-gradient(42rem 32rem at -5% -10%, color-mix(in srgb, var(--cat-sky) 16%, transparent), transparent 70%),
+      radial-gradient(38rem 30rem at 105% 0%, color-mix(in srgb, var(--cat-lavender) 14%, transparent), transparent 70%),
+      radial-gradient(44rem 34rem at 70% 105%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 70%),
+      radial-gradient(32rem 26rem at 0% 100%, color-mix(in srgb, var(--cat-peach) 12%, transparent), transparent 70%);
+    background-attachment: fixed;
+  }
+}

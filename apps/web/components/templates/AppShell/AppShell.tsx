@@ -7,7 +7,7 @@ export function AppShell({ sideNav, topBar, bottomNav, children }: {
 }) {
   return (
     <div className="min-h-dvh md:pl-side-nav">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-side-nav border-r border-line bg-bg-100 md:block">{sideNav}</aside>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-side-nav border-r border-glass-border surface-nav md:block">{sideNav}</aside>
       {topBar}
       <main className="mx-auto w-full max-w-6xl px-4 pt-4 pb-[calc(var(--bottom-nav)+env(safe-area-inset-bottom)+24px)] md:px-8 md:py-8">
         {children}

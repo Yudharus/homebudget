@@ -31,7 +31,7 @@ export function BottomNav({ hid }: { hid: string }) {
     )
   }
   return (
-    <nav aria-label="Navigasi utama" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg-100/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+    <nav aria-label="Navigasi utama" className="fixed inset-x-0 bottom-0 z-30 border-t border-glass-border surface-nav pb-[env(safe-area-inset-bottom)] md:hidden">
       <div className="mx-auto flex h-bottom-nav max-w-lg items-center px-2">
         {items.slice(0, 2).map(link)}
         <div className="flex flex-1 justify-center">

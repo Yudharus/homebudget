@@ -8,7 +8,7 @@ export function BudgetList({ rows, subSpend, limit, styles }: { rows: BudgetVsAc
   const parents = rows.filter((r) => !r.parent_id).sort((a, b) => Number(b.pct_used ?? 0) - Number(a.pct_used ?? 0))
   const shown = limit ? parents.slice(0, limit) : parents
   return (
-    <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-bg-100">
+    <ul className="divide-y divide-line overflow-hidden rounded-lg surface">
       {shown.map((r) => (
         <li key={r.allocation_id}>
           <BudgetProgressRow name={r.category_name} planned={Number(r.planned_amount)} actual={Number(r.actual_amount)}

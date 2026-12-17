@@ -128,6 +128,9 @@ lihat `docs/tests/run_tests.sh`.
   (semua teks ≥ 4,5:1). Nilai terang ada di field `light` pada `tokens.json` → blok `[data-theme='light']` di `tokens.css`.
   Tombol ganti tema ada di sidebar, TopBar mobile, halaman login, dan Settings; pilihan disimpan di cookie `hb-theme`
   sehingga halaman langsung tampil dengan tema yang benar.
+- **Glass container** (tokens v4): kartu memakai utility `surface`, navigasi `surface-nav`, sheet/menu `surface-sheet`.
+  Di mode terang permukaannya kaca semi-transparan (blur, kilau tepi atas, bayangan lembut) di atas latar bergradasi
+  spektrum yang samar, sehingga batas kartu terlihat jelas. Di mode gelap nilainya padat, sama seperti sebelumnya.
 
 ## Penyesuaian terhadap spesifikasi
 

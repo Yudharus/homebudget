@@ -34,7 +34,7 @@ export default async function HomePage({ params }: { params: Promise<{ hid: stri
 
   return (
     <div className="space-y-8">
-      <section className="overflow-hidden rounded-xl border border-line bg-bg-100">
+      <section className="overflow-hidden rounded-xl surface">
         <div aria-hidden className="flex h-1">
           {['bg-primary', 'bg-cat-sky', 'bg-cat-lavender', 'bg-cat-rose', 'bg-cat-peach', 'bg-cat-amber', 'bg-cat-lime', 'bg-cat-teal'].map((c) => <span key={c} className={`flex-1 ${c}`} />)}
         </div>

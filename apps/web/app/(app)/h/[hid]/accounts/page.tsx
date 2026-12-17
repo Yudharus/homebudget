@@ -27,7 +27,7 @@ export default async function AccountsPage({ params, searchParams }: { params: P
           Kategori bawaan sudah dibuat. Langkah berikutnya: tambahkan rekening beserta saldo awalnya.
         </Alert>
       )}
-      <div className="rounded-lg border border-line bg-bg-100 p-5">
+      <div className="rounded-lg surface p-5">
         <p className="overline-label">Total saldo rekening aktif</p>
         <Money value={totals.totalBalance} direction={totals.totalBalance < 0 ? 'auto' : 'neutral'} className="text-display" />
       </div>

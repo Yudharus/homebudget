@@ -123,7 +123,7 @@ export function CategoryManager({ householdId, categories, actions }: { househol
         <AddCategorySheet householdId={householdId} kind={kind} parents={parents} action={actions.create} />
       </div>
       <Checkbox label="Tampilkan kategori yang diarsipkan" checked={showArchived} onChange={(e) => setShowArchived(e.target.checked)} />
-      <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-bg-100">
+      <ul className="divide-y divide-line overflow-hidden rounded-lg surface">
         {visibleParents.map((p) => {
           const subs = ofKind.filter((c) => c.parent_id === p.id)
           return (

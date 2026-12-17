@@ -219,7 +219,7 @@ export function Dropdown({
         <Root open={open} onOpenChange={setOpen}>
           <Drawer.Portal>
             <Drawer.Overlay className="fixed inset-0 z-[60] bg-scrim" />
-            <Drawer.Content className="fixed inset-x-0 bottom-0 z-[70] flex max-h-[80dvh] flex-col rounded-t-xl border border-line bg-bg-200 shadow-sheet outline-none">
+            <Drawer.Content className="fixed inset-x-0 bottom-0 z-[70] flex max-h-[80dvh] flex-col rounded-t-xl surface-sheet shadow-sheet outline-none">
               <div aria-hidden className="mx-auto mt-3 h-1 w-10 shrink-0 rounded-full bg-line-strong" />
               <Drawer.Title className="px-5 pt-3 pb-2 text-h3">{label}</Drawer.Title>
               <Drawer.Description className="sr-only">Pilih salah satu</Drawer.Description>
@@ -242,7 +242,7 @@ export function Dropdown({
           collisionPadding={12}
           onOpenAutoFocus={(e) => e.preventDefault()}
           onCloseAutoFocus={(e) => e.preventDefault()}
-          className="z-[70] flex max-h-[min(360px,var(--radix-popover-content-available-height))] w-[max(var(--radix-popover-trigger-width),240px)] flex-col rounded-md border border-line bg-bg-200 p-1 shadow-2 outline-none"
+          className="z-[70] flex max-h-[min(360px,var(--radix-popover-content-available-height))] w-[max(var(--radix-popover-trigger-width),240px)] flex-col rounded-md surface-sheet p-1 shadow-2 outline-none"
         >
           {list}
         </Popover.Content>

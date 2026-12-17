@@ -37,7 +37,7 @@ export function HistoryFilters({ basePath, periods, accounts, categories, values
   ]
   const lbl = 'mb-1 block text-label text-ink-muted'
   return (
-    <form method="get" action={basePath} className="grid gap-3 rounded-lg border border-line bg-bg-100 p-4 sm:grid-cols-2 xl:grid-cols-4">
+    <form method="get" action={basePath} className="grid gap-3 rounded-lg surface p-4 sm:grid-cols-2 xl:grid-cols-4">
       <div><span className={lbl}>Periode</span><Dropdown name="period" label="Periode" options={periodOpts} defaultValue={values.period ?? ''} /></div>
       <div><span className={lbl}>Rekening</span><Dropdown name="account" label="Rekening" options={accountOpts} defaultValue={values.account ?? ''} searchPlaceholder="Cari rekening" /></div>
       <div><span className={lbl}>Kategori</span><Dropdown name="category" label="Kategori" options={categoryOpts} defaultValue={values.category ?? ''} searchPlaceholder="Cari kategori" /></div>

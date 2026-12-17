@@ -8,7 +8,7 @@ export default async function AddPage({ params }: { params: Promise<{ hid: strin
   return (
     <div className="mx-auto max-w-lg space-y-6">
       <SectionHeader as="h1" title="Tambah transaksi" />
-      <div className="rounded-xl border border-line bg-bg-100 p-5">
+      <div className="rounded-xl surface p-5">
         <AddTransaction hid={hid} afterSave="reset" />
       </div>
     </div>

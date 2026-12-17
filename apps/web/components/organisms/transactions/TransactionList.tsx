@@ -59,7 +59,7 @@ export function TransactionList({ householdId, transactions, accountId, voidActi
       {[...groups.entries()].map(([date, items]) => (
         <section key={date} aria-label={grouped ? formatDateLong(date) : 'Transaksi'}>
           {grouped && <h3 className="overline-label mb-2 px-1">{formatDateLong(date)}</h3>}
-          <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-bg-100">
+          <ul className="divide-y divide-line overflow-hidden rounded-lg surface">
             {items.map((r) => (
               <li key={r.id}>
                 <TransactionRow

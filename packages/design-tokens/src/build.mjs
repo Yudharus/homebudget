@@ -32,6 +32,10 @@ for (const s of t.size.tokens) {
   vars.push(`  --${s.name}: ${s.value};`)
   theme.push(`  --spacing-${s.name}: ${s.value};`)
 }
+for (const e of t.effect?.tokens ?? []) {
+  vars.push(`  --${e.name}: ${e.value};`)
+  if (e.light) lightVars.push(`  --${e.name}: ${e.light};`)
+}
 for (const [k, v] of Object.entries(t.type.families)) {
   vars.push(`  --font-family-${k}: ${fam(v)};`)
 }
