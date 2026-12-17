@@ -51,7 +51,7 @@ export default async function AccountDetailPage({ params, searchParams }: { para
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         <section className="space-y-3">
           <SectionHeader icon={<ReceiptText />} iconClass="text-cat-sky" title="Mutasi" />
           {rows.length ? (

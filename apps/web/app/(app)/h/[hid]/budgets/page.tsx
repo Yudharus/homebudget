@@ -77,7 +77,7 @@ export default async function BudgetsPage({ params, searchParams }: { params: Pr
         </Alert>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <section className="space-y-3">
           <SectionHeader icon={<Scale strokeWidth={1.75} />} iconClass="text-cat-amber" title="Realisasi per kategori" description="Basis kas: pengeluaran + cicilan − refund." />
           {rows.length ? <BudgetList rows={rows} subSpend={subSpend} styles={styles} /> : (

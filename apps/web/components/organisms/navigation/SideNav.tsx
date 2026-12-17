@@ -8,6 +8,7 @@ import { buttonClass } from '@/components/atoms/Button'
 import { cn } from '@/lib/cn'
 import { accentClass } from '@/lib/category-colors'
 import { isActive, navGroups, settingsItem, type NavItem } from './nav-items'
+import { ThemeToggle } from '@/components/molecules/ThemeToggle'
 
 function Item({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = item.icon
@@ -55,8 +56,9 @@ export function SideNav({ hid, householdName }: { hid: string; householdName: st
           ))}
         </div>
       ))}
-      <div className="mt-auto border-t border-line pt-3">
-        <Item item={settings} active={isActive(pathname, settings.href, false)} />
+      <div className="mt-auto flex items-center gap-1 border-t border-line pt-3">
+        <div className="min-w-0 flex-1"><Item item={settings} active={isActive(pathname, settings.href, false)} /></div>
+        <ThemeToggle className="size-10" />
       </div>
     </nav>
   )

@@ -10,10 +10,12 @@ const ref = (v) => (typeof v === 'string' ? v.replace(/\{([a-z0-9-]+)\}/g, 'var(
 const fam = (v) => v.replace(/\\"/g, '"')
 
 const vars = []
+const lightVars = []
 const theme = ['  --color-*: initial;', '  --color-transparent: transparent;', '  --color-current: currentColor;']
 
 for (const c of t.color.tokens) {
   vars.push(`  --${c.name}: ${ref(c.value)};`)
+  if (c.light) lightVars.push(`  --${c.name}: ${ref(c.light)};`)
   theme.push(`  --color-${c.name}: var(--${c.name});`)
 }
 for (const s of t.spacing.tokens) vars.push(`  --${s.name}: ${s.value};`)
@@ -23,6 +25,7 @@ for (const r of t.radius.tokens) {
 }
 for (const s of t.shadow.tokens) {
   vars.push(`  --${s.name}: ${s.value};`)
+  if (s.light) lightVars.push(`  --${s.name}: ${s.light};`)
   theme.push(`  --shadow-${s.name.replace(/^shadow-/, '')}: ${s.value};`)
 }
 for (const s of t.size.tokens) {
@@ -46,6 +49,12 @@ const css = `/* Dibangun otomatis dari packages/design-tokens/tokens.json. Janga
 :root {
   color-scheme: dark;
 ${vars.join('\n')}
+}
+
+/* Mode terang: <html data-theme="light">. Komponen tidak berubah, hanya nilai token. */
+[data-theme='light'] {
+  color-scheme: light;
+${lightVars.join('\n')}
 }
 
 @theme {

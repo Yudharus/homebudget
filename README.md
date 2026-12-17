@@ -123,6 +123,11 @@ lihat `docs/tests/run_tests.sh`.
   monogram rekening, dan grafik. Warna kategori disimpan di `categories.color`; subkategori mewarisi induknya.
   Spektrum ini juga dipakai di seluruh aplikasi: setiap menu punya warna sendiri, kartu ringkasan, judul bagian,
   progress bar anggaran (warna kategori; amber/merah saat hampir/lewat batas), batang alokasi di Home, dan halaman login.
+- **Mode gelap dan terang** (tokens v3): gelap tetap default. Mode terang memakai latar `#F4F7F3` (putih gading bernuansa sage),
+  kartu `#FFFFFF`, input `#EEF3EC`, teks `#15201A`, tombol utama sage gelap `#3A7752`, dan versi gelap dari warna spektrum
+  (semua teks ≥ 4,5:1). Nilai terang ada di field `light` pada `tokens.json` → blok `[data-theme='light']` di `tokens.css`.
+  Tombol ganti tema ada di sidebar, TopBar mobile, halaman login, dan Settings; pilihan disimpan di cookie `hb-theme`
+  sehingga halaman langsung tampil dengan tema yang benar.
 
 ## Penyesuaian terhadap spesifikasi
 

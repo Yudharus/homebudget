@@ -84,7 +84,7 @@ export default async function HomePage({ params }: { params: Promise<{ hid: stri
         )}
       </section>
 
-      <div className="grid gap-8 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <section className="space-y-3">
           <SectionHeader icon={<PiggyBank />} iconClass="text-cat-amber" title="Anggaran" action={<Link href={`/h/${hid}/budgets`} className={all}>Semua</Link>} />
           {budget?.length ? (
