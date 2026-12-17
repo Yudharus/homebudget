@@ -72,3 +72,11 @@ export function categoryStyleMap(categories: Category[]): Record<string, Categor
   }
   return out
 }
+
+/** Aksen aplikasi (Sage spectrum): sage = identitas/aksi utama, sisanya warna spektrum. */
+export type Accent = CategoryColor | 'sage' | 'coral'
+const extra = {
+  sage: { text: 'text-primary-ink', tile: 'bg-primary-subtle text-primary-ink', solid: 'bg-primary', ring: 'ring-primary' },
+  coral: { text: 'text-expense', tile: 'bg-expense-subtle text-expense', solid: 'bg-expense', ring: 'ring-expense' },
+}
+export const accentClass = (a: Accent) => (a === 'sage' || a === 'coral' ? extra[a] : colorClass[a])

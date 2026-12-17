@@ -9,7 +9,7 @@ import { accountIcons } from '@/lib/account-icons'
 import { CATEGORY_ICONS, iconEl } from '@/lib/category-icons'
 import { colorClass, type CategoryColor } from '@/lib/category-colors'
 import type { AccountType } from '@homebudget/shared/types'
-import { CalendarDays, FileText, StickyNote } from 'lucide-react'
+import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, CalendarDays, FileText, StickyNote } from 'lucide-react'
 import { Field } from '@/components/molecules/Field'
 import { FormStatus } from '@/components/molecules/FormStatus'
 import { SegmentedTabs } from '@/components/molecules/SegmentedTabs'
@@ -87,7 +87,11 @@ export function TransactionForm({
         label="Jenis transaksi"
         value={kind}
         onChange={setKind}
-        options={[{ value: 'expense', label: 'Spent' }, { value: 'income', label: 'Income' }, { value: 'transfer', label: 'Transfer' }]}
+        options={[
+          { value: 'expense', label: 'Spent', icon: <ArrowUpRight aria-hidden />, activeClass: 'bg-expense-subtle text-expense' },
+          { value: 'income', label: 'Income', icon: <ArrowDownLeft aria-hidden />, activeClass: 'bg-primary-subtle text-income' },
+          { value: 'transfer', label: 'Transfer', icon: <ArrowLeftRight aria-hidden />, activeClass: 'bg-cat-sky-subtle text-cat-sky' },
+        ]}
       />
       <form key={`${kind}-${formKey}`} action={formAction} className="space-y-4">
         <input type="hidden" name="householdId" value={householdId} />

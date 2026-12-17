@@ -61,7 +61,7 @@ export default async function BudgetsPage({ params, searchParams }: { params: Pr
 
   return (
     <div className="space-y-6">
-      <SectionHeader as="h1" icon={<PiggyBank />} title="Anggaran" description={`${formatDateLong(s.start_date)} – ${formatDateLong(s.end_date)}`}
+      <SectionHeader as="h1" icon={<PiggyBank />} iconClass="text-cat-amber" title="Anggaran" description={`${formatDateLong(s.start_date)} – ${formatDateLong(s.end_date)}`}
         action={
           <form method="get" className="w-44">
             <Dropdown id="period" name="period" label="Pilih periode" defaultValue={periodId} submitOnChange searchPlaceholder="Cari periode"
@@ -79,9 +79,9 @@ export default async function BudgetsPage({ params, searchParams }: { params: Pr
 
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <section className="space-y-3">
-          <SectionHeader icon={<Scale strokeWidth={1.75} />} title="Realisasi per kategori" description="Basis kas: pengeluaran + cicilan − refund." />
+          <SectionHeader icon={<Scale strokeWidth={1.75} />} iconClass="text-cat-amber" title="Realisasi per kategori" description="Basis kas: pengeluaran + cicilan − refund." />
           {rows.length ? <BudgetList rows={rows} subSpend={subSpend} styles={styles} /> : (
-            <EmptyState icon={<PiggyBank size={28} />} title="Belum ada alokasi">Tambahkan aturan alokasi, catat pemasukan, lalu tekan &quot;Hitung alokasi&quot;.</EmptyState>
+            <EmptyState icon={<PiggyBank size={26} />} iconClass="bg-cat-amber-subtle text-cat-amber" title="Belum ada alokasi">Tambahkan aturan alokasi, catat pemasukan, lalu tekan &quot;Hitung alokasi&quot;.</EmptyState>
           )}
           {unbudgeted.length > 0 && (
             <div className={card}>
@@ -97,13 +97,13 @@ export default async function BudgetsPage({ params, searchParams }: { params: Pr
         <aside className="space-y-6">
           {donut.some((d) => d.value > 0) && (
             <section className={`${card} p-4`}>
-              <h2 className="mb-3 flex items-center gap-2 text-h3"><PieIcon aria-hidden size={18} className="text-ink-muted" /> Alokasi</h2>
+              <h2 className="mb-3 flex items-center gap-2 text-h3"><PieIcon aria-hidden size={18} className="text-cat-lavender" /> Alokasi</h2>
               <AllocationDonut data={donut} />
             </section>
           )}
           <section className={card}>
             <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-2">
-              <h2 className="flex items-center gap-2 text-h3"><Scale aria-hidden size={18} className="text-ink-muted" /> Aturan alokasi</h2>
+              <h2 className="flex items-center gap-2 text-h3"><Scale aria-hidden size={18} className="text-cat-teal" /> Aturan alokasi</h2>
               <AddRuleSheet householdId={hid} categories={ruleCategories} defaultFrom={current.start_date} action={createRule} />
             </div>
             <AllocationRuleTable householdId={hid} rules={ruleViews} today={today} endAction={endRule} />

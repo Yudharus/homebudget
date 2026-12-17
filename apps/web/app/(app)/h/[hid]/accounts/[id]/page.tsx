@@ -53,21 +53,21 @@ export default async function AccountDetailPage({ params, searchParams }: { para
 
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
         <section className="space-y-3">
-          <SectionHeader icon={<ReceiptText />} title="Mutasi" />
+          <SectionHeader icon={<ReceiptText />} iconClass="text-cat-sky" title="Mutasi" />
           {rows.length ? (
             <TransactionList householdId={hid} transactions={rows} accountId={id} voidAction={voidTransaction} styles={categoryStyleMap(categories)} />
           ) : (
-            <EmptyState icon={<ReceiptText size={28} />} title="Belum ada mutasi" />
+            <EmptyState icon={<ReceiptText size={26} />} iconClass="bg-cat-sky-subtle text-cat-sky" title="Belum ada mutasi" />
           )}
           {(page > 1 || hasNext) && <Pagination page={page} hasNext={hasNext} hrefFor={(p) => `/h/${hid}/accounts/${id}?page=${p}`} />}
         </section>
         <aside className="space-y-6">
           <section className={card}>
-            <h2 className="mb-3 flex items-center gap-2 text-h3"><Scale aria-hidden size={18} className="text-ink-muted" /> Rekonsiliasi</h2>
+            <h2 className="mb-3 flex items-center gap-2 text-h3"><Scale aria-hidden size={18} className="text-cat-teal" /> Rekonsiliasi</h2>
             <AdjustBalanceForm householdId={hid} accountId={id} currentBalance={balance} today={today} action={adjustBalance} />
           </section>
           <section className={card}>
-            <h2 className="mb-3 flex items-center gap-2 text-h3"><Settings2 aria-hidden size={18} className="text-ink-muted" /> Pengaturan rekening</h2>
+            <h2 className="mb-3 flex items-center gap-2 text-h3"><Settings2 aria-hidden size={18} className="text-cat-periwinkle" /> Pengaturan rekening</h2>
             <AccountSettingsForm householdId={hid} account={account} action={updateAccount} deleteAction={deleteAccount} />
           </section>
         </aside>

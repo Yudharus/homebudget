@@ -6,18 +6,19 @@ import { Logo } from '@/components/atoms/Logo'
 import { Badge } from '@/components/atoms/Badge'
 import { buttonClass } from '@/components/atoms/Button'
 import { cn } from '@/lib/cn'
+import { accentClass } from '@/lib/category-colors'
 import { isActive, navGroups, settingsItem, type NavItem } from './nav-items'
 
 function Item({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = item.icon
   const cls = cn(
-    'flex h-10 items-center gap-3 rounded-md px-3 text-body-sm transition-colors',
-    active ? 'bg-primary-subtle text-primary-ink font-semibold' : item.ready ? 'text-ink-muted hover:bg-bg-300 hover:text-ink' : 'text-ink-subtle',
+    'flex h-10 items-center gap-3 rounded-md px-2 text-body-sm transition-colors',
+    active ? 'bg-bg-300 text-ink font-semibold' : item.ready ? 'text-ink-muted hover:bg-bg-300 hover:text-ink' : 'text-ink-subtle',
   )
   if (!item.ready) {
     return (
       <span className={cls} aria-disabled title="Fitur ini dibangun di fase berikutnya">
-        <Icon aria-hidden size={18} strokeWidth={1.75} />
+        <span className="flex size-7 shrink-0 items-center justify-center"><Icon aria-hidden size={18} strokeWidth={1.75} className={cn(accentClass(item.accent).text, 'opacity-50')} /></span>
         <span className="flex-1 truncate">{item.label}</span>
         <Badge className="h-5 px-1.5 text-[10px]">Segera</Badge>
       </span>
@@ -25,7 +26,9 @@ function Item({ item, active }: { item: NavItem; active: boolean }) {
   }
   return (
     <Link href={item.href} className={cls} aria-current={active ? 'page' : undefined}>
-      <Icon aria-hidden size={18} strokeWidth={1.75} />
+      <span className={cn('flex size-7 shrink-0 items-center justify-center rounded-sm', active ? accentClass(item.accent).tile : accentClass(item.accent).text)}>
+        <Icon aria-hidden size={18} strokeWidth={1.75} />
+      </span>
       <span className="truncate">{item.label}</span>
     </Link>
   )

@@ -121,6 +121,8 @@ lihat `docs/tests/run_tests.sh`.
 - Palet **Sage spectrum** (tokens v2): sage tetap warna aksi utama dan pemasukan, coral untuk pengeluaran,
   ditambah 8 warna kategori `cat-*` (lavender, sky, amber, teal, rose, peach, lime, periwinkle) untuk ikon kategori,
   monogram rekening, dan grafik. Warna kategori disimpan di `categories.color`; subkategori mewarisi induknya.
+  Spektrum ini juga dipakai di seluruh aplikasi: setiap menu punya warna sendiri, kartu ringkasan, judul bagian,
+  progress bar anggaran (warna kategori; amber/merah saat hampir/lewat batas), batang alokasi di Home, dan halaman login.
 
 ## Penyesuaian terhadap spesifikasi
 

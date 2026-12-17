@@ -15,6 +15,7 @@ export function BudgetProgressRow({
   sub = false,
   icon,
   iconClass,
+  barClass,
 }: {
   name: string
   planned: number
@@ -25,6 +26,8 @@ export function BudgetProgressRow({
   sub?: boolean
   icon?: LucideIcon
   iconClass?: string
+  /** Warna isian progress saat status normal. */
+  barClass?: string
 }) {
   const remaining = planned - actual
   const tone = status === 'over' ? 'danger' : status === 'warning' ? 'warning' : 'neutral'
@@ -42,7 +45,7 @@ export function BudgetProgressRow({
       </div>
       {!sub && (
         <>
-          <ProgressBar value={pct ?? 0} tone={status} label={`${name}: ${pct === null ? 'tanpa anggaran' : `${Math.round(pct)}% terpakai`}`} />
+          <ProgressBar value={pct ?? 0} tone={status} okClass={barClass} label={`${name}: ${pct === null ? 'tanpa anggaran' : `${Math.round(pct)}% terpakai`}`} />
           <div className="flex justify-between text-body-sm text-ink-muted">
             <span className="tabular">{formatRupiah(actual)} dari {formatRupiah(planned)}</span>
             <span className={remaining < 0 ? 'tabular text-danger' : 'tabular'}>

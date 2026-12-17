@@ -9,7 +9,7 @@ export function SegmentedTabs<T extends string>({
 }: {
   value: T
   onChange: (v: T) => void
-  options: { value: T; label: string }[]
+  options: { value: T; label: string; activeClass?: string; icon?: React.ReactNode }[]
   label: string
 }) {
   return (
@@ -23,9 +23,11 @@ export function SegmentedTabs<T extends string>({
           onClick={() => onChange(o.value)}
           className={cn(
             'h-9 rounded-sm text-label transition-colors',
-            value === o.value ? 'bg-primary-subtle text-primary-ink' : 'text-ink-muted hover:text-ink',
+            value === o.value ? (o.activeClass ?? 'bg-primary-subtle text-primary-ink') : 'text-ink-muted hover:text-ink',
+            'inline-flex items-center justify-center gap-1.5 [&_svg]:size-4',
           )}
         >
+          {o.icon}
           {o.label}
         </button>
       ))}

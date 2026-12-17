@@ -20,7 +20,7 @@ export default async function AccountsPage({ params, searchParams }: { params: P
   const today = todayIn(household.timezone)
   return (
     <div className="space-y-6">
-      <SectionHeader as="h1" icon={<Wallet />} title="Rekening & dompet" description="Saldo dihitung dari saldo awal + semua mutasi yang tidak dibatalkan."
+      <SectionHeader as="h1" icon={<Wallet />} iconClass="text-cat-lavender" title="Rekening & dompet" description="Saldo dihitung dari saldo awal + semua mutasi yang tidak dibatalkan."
         action={<AddAccountSheet householdId={hid} today={today} action={createAccount} defaultOpen={welcome === '1' && accounts.length === 0} />} />
       {welcome === '1' && (
         <Alert tone="success" title={`${household.name} siap dipakai`}>
@@ -34,7 +34,7 @@ export default async function AccountsPage({ params, searchParams }: { params: P
       {active.length ? (
         <AccountCarousel hid={hid} accounts={active} />
       ) : (
-        <EmptyState icon={<Wallet size={28} />} title="Belum ada rekening">Contoh: BCA Suami, BCA Istri, Mandiri, GoPay, dan uang tunai.</EmptyState>
+        <EmptyState icon={<Wallet size={26} />} iconClass="bg-cat-lavender-subtle text-cat-lavender" title="Belum ada rekening">Contoh: BCA Suami, BCA Istri, Mandiri, GoPay, dan uang tunai.</EmptyState>
       )}
       {inactive.length > 0 && (
         <section className="space-y-3">

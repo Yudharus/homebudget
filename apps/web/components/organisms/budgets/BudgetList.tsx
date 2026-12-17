@@ -14,7 +14,8 @@ export function BudgetList({ rows, subSpend, limit, styles }: { rows: BudgetVsAc
           <BudgetProgressRow name={r.category_name} planned={Number(r.planned_amount)} actual={Number(r.actual_amount)}
             pct={r.pct_used === null ? null : Number(r.pct_used)} status={r.status} funded={r.is_funded}
             icon={styles?.[r.category_id] ? CATEGORY_ICONS[styles[r.category_id].icon] : undefined}
-            iconClass={styles?.[r.category_id] ? colorClass[styles[r.category_id].color].tile : undefined} />
+            iconClass={styles?.[r.category_id] ? colorClass[styles[r.category_id].color].tile : undefined}
+            barClass={styles?.[r.category_id] ? colorClass[styles[r.category_id].color].solid : undefined} />
           {subSpend?.get(r.category_id)?.length ? (
             <div className="-mt-1 pr-4 pb-3 pl-[60px]">
               {subSpend.get(r.category_id)!.map((s) => (

@@ -117,7 +117,8 @@ export function CategoryManager({ householdId, categories, actions }: { househol
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-64 flex-1">
           <SegmentedTabs<CategoryKind> label="Jenis kategori" value={kind} onChange={setKind}
-            options={(['expense', 'income', 'savings'] as const).map((k) => ({ value: k, label: categoryKindLabel[k] }))} />
+            options={(['expense', 'income', 'savings'] as const).map((k) => ({ value: k, label: categoryKindLabel[k],
+              activeClass: k === 'expense' ? 'bg-expense-subtle text-expense' : k === 'income' ? 'bg-primary-subtle text-income' : 'bg-cat-lavender-subtle text-cat-lavender' }))} />
         </div>
         <AddCategorySheet householdId={householdId} kind={kind} parents={parents} action={actions.create} />
       </div>

@@ -39,7 +39,7 @@ export default async function HistoryPage({ params, searchParams }: { params: Pr
   }
   return (
     <div className="space-y-6">
-      <SectionHeader as="h1" icon={<History />} title="Riwayat transaksi" description="Transaksi tidak dihapus: batalkan dengan alasan, lalu catat ulang bila perlu." />
+      <SectionHeader as="h1" icon={<History />} iconClass="text-cat-sky" title="Riwayat transaksi" description="Transaksi tidak dihapus: batalkan dengan alasan, lalu catat ulang bila perlu." />
       <HistoryFilters
         basePath={base}
         periods={periods.map((p) => ({ id: p.id, name: p.name, closed: p.status === 'closed' }))}
@@ -51,7 +51,7 @@ export default async function HistoryPage({ params, searchParams }: { params: Pr
       {rows.length ? (
         <TransactionList householdId={hid} transactions={rows} accountId={sp.account || undefined} voidAction={voidTransaction} styles={styles} />
       ) : (
-        <EmptyState icon={<ReceiptText size={28} />} title="Tidak ada transaksi">Tidak ada transaksi yang cocok dengan filter ini.</EmptyState>
+        <EmptyState icon={<ReceiptText size={26} />} iconClass="bg-cat-sky-subtle text-cat-sky" title="Tidak ada transaksi">Tidak ada transaksi yang cocok dengan filter ini.</EmptyState>
       )}
       {(page > 1 || hasNext) && <Pagination page={page} hasNext={hasNext} hrefFor={hrefFor} />}
     </div>

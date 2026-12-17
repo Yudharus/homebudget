@@ -11,7 +11,7 @@ export default async function CategoriesPage({ params }: { params: Promise<{ hid
   const categories = await getCategories(hid)
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <SectionHeader as="h1" icon={<Tags />} title="Kategori & subkategori" description="Total subkategori otomatis masuk ke kategori induk. Kebutuhan wajib diatur di kategori induk." />
+      <SectionHeader as="h1" icon={<Tags />} iconClass="text-cat-peach" title="Kategori & subkategori" description="Total subkategori otomatis masuk ke kategori induk. Kebutuhan wajib diatur di kategori induk." />
       <CategoryManager householdId={hid} categories={categories} actions={{ create: createCategory, update: updateCategory, remove: deleteCategory }} />
     </div>
   )
