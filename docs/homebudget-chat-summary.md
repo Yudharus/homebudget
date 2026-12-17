@@ -10,6 +10,10 @@
 
 > **Tagline:** Manage your money, secure your future, and organize your household.
 
+> **Status implementasi (18 Des 2026):** tahap MVP sudah selesai dan berjalan. Status per fitur, perubahan dari
+> spesifikasi ini, dan perubahan skema ada di [`IMPLEMENTATION.md`](IMPLEMENTATION.md). Keamanan aplikasi:
+> [`SECURITY.md`](SECURITY.md). Design system terbaru (token v5): [`design-system/README.md`](design-system/README.md).
+
 ---
 
 ## Daftar Isi

@@ -4,7 +4,7 @@ import { ThemeToggle } from '@/components/molecules/ThemeToggle'
 export function AuthLayout({ title, subtitle, children, footer }: { title: string; subtitle?: string; children: React.ReactNode; footer?: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md space-y-6">
+      <div className="w-full max-w-md animate-page-in space-y-6">
         <div className="flex items-center justify-between"><Logo /><ThemeToggle /></div>
         <div className="overflow-hidden rounded-xl surface">
           <div aria-hidden className="flex h-1.5">

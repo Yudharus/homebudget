@@ -9,7 +9,7 @@ export function ProgressBar({ value, tone = 'ok', label, className, okClass }: {
   return (
     <div role="progressbar" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}
       className={cn('h-2 w-full overflow-hidden rounded-full bg-bg-300', className)}>
-      <div className={cn('h-full rounded-full transition-[width] duration-300', tone === 'ok' && okClass ? okClass : fill[tone])} style={{ width: `${pct}%` }} />
+      <div className={cn('h-full origin-left animate-grow-x rounded-full transition-[width] duration-(--duration-progress) ease-(--ease-out)', tone === 'ok' && okClass ? okClass : fill[tone])} style={{ width: `${pct}%` }} />
     </div>
   )
 }

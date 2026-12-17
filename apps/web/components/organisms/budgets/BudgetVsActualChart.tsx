@@ -18,8 +18,8 @@ export function BudgetVsActualChart({ data }: { data: { name: string; planned: n
             tickFormatter={(v: string) => (v.length > 18 ? `${v.slice(0, 17)}…` : v)} />
           <Tooltip formatter={(v, n) => [formatRupiah(Number(v)), n]} contentStyle={tooltipStyle} itemStyle={{ color: 'var(--ink)' }} labelStyle={{ color: 'var(--ink-muted)' }} cursor={{ fill: 'var(--bg-300)', opacity: 0.4 }} />
           <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: 'var(--ink-muted)' }} />
-          <Bar dataKey="planned" name="Anggaran" fill="var(--ink-subtle)" fillOpacity={0.3} radius={6} barSize={14} isAnimationActive={false} />
-          <Bar dataKey="actual" name="Terpakai" radius={6} barSize={14} isAnimationActive={false} fill="var(--primary)">
+          <Bar dataKey="planned" name="Anggaran" fill="var(--ink-subtle)" fillOpacity={0.3} radius={6} barSize={14} isAnimationActive animationDuration={600} animationEasing="ease-out" />
+          <Bar dataKey="actual" name="Terpakai" radius={6} barSize={14} isAnimationActive animationDuration={600} animationEasing="ease-out" fill="var(--primary)">
             {data.map((d) => <Cell key={d.name} fill={d.actual > d.planned ? 'var(--danger)' : d.color} />)}
           </Bar>
         </BarChart>

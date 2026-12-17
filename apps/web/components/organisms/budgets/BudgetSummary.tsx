@@ -8,10 +8,10 @@ export function BudgetSummary({ summary }: { summary: PeriodSummary }) {
   const unallocated = Number(summary.unallocated)
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      <StatTile icon={<ArrowDownLeft />} accentClass="bg-primary-subtle text-income" label="Pemasukan periode" value={<Money value={summary.total_income} direction="income" />} />
-      <StatTile icon={<PiggyBank />} accentClass="bg-cat-lavender-subtle text-cat-lavender" label="Dianggarkan" value={<Money value={summary.total_planned} />} />
-      <StatTile icon={<ArrowUpRight />} accentClass="bg-expense-subtle text-expense" label="Terpakai" value={<Money value={summary.total_spent} direction="expense" />} hint={Number(summary.total_saved) > 0 ? <>Ditabung <Money value={summary.total_saved} /></> : undefined} />
-      <StatTile
+      <StatTile index={0} icon={<ArrowDownLeft />} accentClass="bg-primary-subtle text-income" label="Pemasukan periode" value={<Money value={summary.total_income} direction="income" />} />
+      <StatTile index={1} icon={<PiggyBank />} accentClass="bg-cat-lavender-subtle text-cat-lavender" label="Dianggarkan" value={<Money value={summary.total_planned} />} />
+      <StatTile index={2} icon={<ArrowUpRight />} accentClass="bg-expense-subtle text-expense" label="Terpakai" value={<Money value={summary.total_spent} direction="expense" />} hint={Number(summary.total_saved) > 0 ? <>Ditabung <Money value={summary.total_saved} /></> : undefined} />
+      <StatTile index={3}
         icon={unallocated < 0 ? <AlertTriangle /> : <Wallet />}
         accentClass={unallocated < 0 ? 'bg-danger-subtle text-danger' : 'bg-cat-sky-subtle text-cat-sky'}
         label={unallocated < 0 ? 'Kekurangan dana' : 'Belum dialokasikan'}

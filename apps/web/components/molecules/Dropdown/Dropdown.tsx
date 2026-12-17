@@ -255,7 +255,7 @@ export function Dropdown({
           collisionPadding={12}
           onOpenAutoFocus={(e) => e.preventDefault()}
           onCloseAutoFocus={(e) => e.preventDefault()}
-          className="z-[70] flex max-h-[min(360px,var(--radix-popover-content-available-height))] w-[max(var(--radix-popover-trigger-width),240px)] flex-col rounded-md surface-sheet p-1 shadow-2 outline-none"
+          className="z-[70] flex animate-pop-in origin-(--radix-popover-content-transform-origin) max-h-[min(360px,var(--radix-popover-content-available-height))] w-[max(var(--radix-popover-trigger-width),240px)] flex-col rounded-md surface-sheet p-1 shadow-2 outline-none"
         >
           {list}
         </Popover.Content>

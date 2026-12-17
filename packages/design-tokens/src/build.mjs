@@ -32,6 +32,7 @@ for (const s of t.size.tokens) {
   vars.push(`  --${s.name}: ${s.value};`)
   theme.push(`  --spacing-${s.name}: ${s.value};`)
 }
+for (const m of t.motion?.tokens ?? []) vars.push(`  --${m.name}: ${m.value};`)
 for (const e of t.effect?.tokens ?? []) {
   vars.push(`  --${e.name}: ${e.value};`)
   if (e.light) lightVars.push(`  --${e.name}: ${e.light};`)

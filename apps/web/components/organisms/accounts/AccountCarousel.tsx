@@ -10,8 +10,8 @@ import { cardBrand } from '@/lib/institution-brands'
 export function AccountCarousel({ hid, accounts }: { hid: string; accounts: (AccountBalance & { color?: string | null })[] }) {
   return (
     <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pt-1 pb-3 md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 lg:grid-cols-3 xl:grid-cols-4">
-      {accounts.map((a) => (
-        <li key={a.account_id} className="w-[82%] shrink-0 snap-start sm:w-[46%] md:w-auto">
+      {accounts.map((a, i) => (
+        <li key={a.account_id} className="w-[82%] shrink-0 snap-start animate-rise stagger sm:w-[46%] md:w-auto" style={{ '--i': i } as React.CSSProperties}>
           <Link href={`/h/${hid}/accounts/${a.account_id}`} className="group block rounded-xl"
             aria-label={`${a.name}, saldo ${Number(a.current_balance).toLocaleString('id-ID')} rupiah`}>
             <AccountCard

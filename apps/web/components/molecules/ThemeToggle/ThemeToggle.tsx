@@ -25,7 +25,9 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button type="button" onClick={() => change(next)} aria-label={label} title={label}
       className={cn('inline-flex size-control-md items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-bg-300 hover:text-ink', className)}>
-      {theme === 'dark' ? <Sun aria-hidden size={20} strokeWidth={1.75} className="text-cat-amber" /> : <Moon aria-hidden size={20} strokeWidth={1.75} className="text-cat-lavender" />}
+      {theme === 'dark'
+        ? <Sun key="sun" aria-hidden size={20} strokeWidth={1.75} className="animate-icon-in text-cat-amber" />
+        : <Moon key="moon" aria-hidden size={20} strokeWidth={1.75} className="animate-icon-in text-cat-lavender" />}
     </button>
   )
 }

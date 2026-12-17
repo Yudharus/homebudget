@@ -82,6 +82,9 @@ const bal2 = await one('select current_balance::text b from public.v_account_bal
 ok('void mengembalikan saldo', bal2.b === '16500000.00', bal2.b)
 await expectError('tidak bisa menulis transaksi langsung', `insert into public.transactions (household_id, type, amount, transaction_date, created_by) values ($1,'income',1,current_date,$2)`, [hid, BUDI], 'row-level security')
 
+ok('anon tidak bisa memanggil ensure_current_period', (await one(`select has_function_privilege('anon', 'public.ensure_current_period(uuid)', 'execute') as x`)).x === false)
+ok('authenticated bisa memanggil ensure_current_period', (await one(`select has_function_privilege('authenticated', 'public.ensure_current_period(uuid)', 'execute') as x`)).x === true)
+
 await as(LUAR)
 ok('akun lain tidak melihat household', (await one('select count(*)::int n from public.households')).n === 0)
 await expectError('akun lain tidak bisa membuat periode', 'select public.ensure_current_period($1)', [hid], 'Akses ditolak')

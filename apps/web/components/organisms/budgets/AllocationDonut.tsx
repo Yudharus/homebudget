@@ -18,7 +18,7 @@ export function AllocationDonut({ data }: { data: { name: string; value: number;
       <div className="size-44 shrink-0" role="img" aria-label="Diagram alokasi anggaran per kategori">
         <ResponsiveContainer>
           <PieChart>
-            <Pie data={series} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="100%" stroke="var(--bg-100)" strokeWidth={2} isAnimationActive={false}>
+            <Pie data={series} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="100%" stroke="var(--bg-100)" strokeWidth={2} isAnimationActive animationDuration={600} animationEasing="ease-out">
               {series.map((d, i) => <Cell key={i} fill={d.fill} />)}
             </Pie>
             <Tooltip

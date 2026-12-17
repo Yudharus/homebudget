@@ -23,7 +23,7 @@ export function BottomNav({ hid }: { hid: string }) {
     return (
       <Link key={it.href} href={it.href} aria-current={active ? 'page' : undefined}
         className={cn('flex flex-1 flex-col items-center gap-0.5 text-caption', active ? 'text-ink' : 'text-ink-muted')}>
-        <span className={cn('flex h-7 w-14 items-center justify-center rounded-full', active && accentClass(it.accent).tile)}>
+        <span className={cn('flex h-7 w-14 items-center justify-center rounded-full transition-colors duration-(--duration-base)', active && accentClass(it.accent).tile)}>
           <Icon aria-hidden size={22} strokeWidth={1.75} />
         </span>
         {it.label}
@@ -36,7 +36,7 @@ export function BottomNav({ hid }: { hid: string }) {
         {items.slice(0, 2).map(link)}
         <div className="flex flex-1 justify-center">
           <Link href={`${base}/add`} scroll={false} aria-label="Tambah transaksi"
-            className="-mt-6 flex size-14 items-center justify-center rounded-full bg-primary text-on-primary shadow-2 hover:bg-primary-hover">
+            className="-mt-6 flex size-14 items-center justify-center rounded-full bg-primary text-on-primary shadow-2 transition-[background-color,transform] duration-(--duration-fast) hover:bg-primary-hover active:scale-95">
             <Plus aria-hidden size={26} strokeWidth={2} />
           </Link>
         </div>

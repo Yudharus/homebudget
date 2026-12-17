@@ -22,7 +22,27 @@
 @utility overline-label { @apply text-overline uppercase text-ink-muted; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; animation-delay: 0ms !important; }
+}
+
+/* Animasi (token motion). Halus & fungsional: hanya opacity/transform, ≤ 320 ms kecuali progress. */
+@theme {
+  --animate-page-in: page-in var(--duration-slow) var(--ease-out) both;
+  --animate-pop-in: pop-in var(--duration-base) var(--ease-out) both;
+  --animate-rise: rise var(--duration-slow) var(--ease-out) both;
+  --animate-grow-x: grow-x var(--duration-progress) var(--ease-out) both;
+  --animate-icon-in: icon-in var(--duration-base) var(--ease-out) both;
+
+  @keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(-2px) scale(0.98); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes icon-in { from { opacity: 0; transform: rotate(-60deg) scale(0.7); } to { opacity: 1; transform: none; } }
+}
+
+/* Kartu/daftar bertahap: atur --i (0,1,2,…) per item; jeda maksimal ±240 ms. */
+@utility stagger {
+  animation-delay: calc(min(var(--i, 0), 6) * 40ms);
 }
 
 /* Scrollbar tipis bertema: samar saat diam, lebih terang saat area di-hover. */
