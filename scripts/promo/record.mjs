@@ -157,7 +157,8 @@ async function nav(page, hid, path) {
 }
 
 // ---------- rekam ----------
-const browser = await chromium.launch({ channel: 'chrome', headless: true })
+// Chrome headless merekam dalam piksel CSS; paksa skala render agar frame berukuran penuh (bukan pojok kecil).
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: [`--force-device-scale-factor=${(VIDEO.width / VIEW.width).toFixed(7)}`] })
 
 // 1) Pemanasan: kompilasi semua halaman (dev server) tanpa merekam.
 const warm = await browser.newContext({ storageState: auth, viewport: VIEW })
@@ -177,7 +178,7 @@ await warm.close()
 // 2) Rekaman.
 rmSync(tmpDir, { recursive: true, force: true }); mkdirSync(tmpDir, { recursive: true })
 const ctx = await browser.newContext({
-  storageState: auth, viewport: VIEW, deviceScaleFactor: VIDEO.width / VIEW.width,
+  storageState: auth, viewport: VIEW, 
   recordVideo: { dir: tmpDir, size: VIDEO }, colorScheme: 'dark', reducedMotion: 'no-preference',
 })
 await ctx.addCookies([{ name: 'hb-theme', value: 'dark', url: base }])
@@ -310,7 +311,7 @@ await page.close(); await ctx.close(); await browser.close()
 
 // 3) Konversi ke MP4 (H.264), buang frame kosong di awal.
 const webm = join(tmpDir, readdirSync(tmpDir).find((f) => f.endsWith('.webm')))
-execFileSync(ffmpegPath, ['-y', '-ss', String(Math.max(0, introAt - 0.15).toFixed(2)), '-i', webm, '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20',
+execFileSync(ffmpegPath, ['-y', '-ss', String(Math.max(0, introAt - 0.15).toFixed(2)), '-i', webm, '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17',
   '-movflags', '+faststart', '-an', outFile], { stdio: 'inherit' })
 renameSync(webm, outFile.replace(/\.mp4$/, '.webm'))
 rmSync(tmpDir, { recursive: true, force: true })

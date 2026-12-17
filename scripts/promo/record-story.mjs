@@ -161,8 +161,8 @@ async function go(page, hid, path, from = 'nav') {
 }
 
 // ---------- rekam ----------
-const browser = await chromium.launch({ channel: 'chrome', headless: true })
-const scale = VIDEO.width / VIEW.width
+// Chrome headless merekam dalam piksel CSS; paksa skala render agar frame berukuran penuh (bukan pojok kecil).
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: [`--force-device-scale-factor=${(VIDEO.width / VIEW.width).toFixed(7)}`] })
 
 const warm = await browser.newContext({ storageState: auth, viewport: VIEW, deviceScaleFactor: 1 })
 const wp = await warm.newPage()
@@ -175,7 +175,7 @@ await warm.close()
 
 rmSync(tmpDir, { recursive: true, force: true }); mkdirSync(tmpDir, { recursive: true })
 const ctx = await browser.newContext({
-  storageState: auth, viewport: VIEW, deviceScaleFactor: scale, isMobile: false, hasTouch: false,
+  storageState: auth, viewport: VIEW, isMobile: false, hasTouch: false,
   recordVideo: { dir: tmpDir, size: VIDEO }, colorScheme: 'dark',
 })
 await ctx.addCookies([{ name: 'hb-theme', value: 'dark', url: base }])
@@ -305,6 +305,6 @@ await page.close(); await ctx.close(); await browser.close()
 
 const webm = join(tmpDir, readdirSync(tmpDir).find((f) => f.endsWith('.webm')))
 execFileSync(ffmpegPath, ['-y', '-ss', Math.max(0, introAt - 0.15).toFixed(2), '-i', webm, '-vf', 'fps=30,format=yuv420p',
-  '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-movflags', '+faststart', '-an', outFile], { stdio: 'ignore' })
+  '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-movflags', '+faststart', '-an', outFile], { stdio: 'ignore' })
 rmSync(tmpDir, { recursive: true, force: true })
 console.log(`Selesai: ${outFile} (±${seconds.toFixed(0)} detik)`)
