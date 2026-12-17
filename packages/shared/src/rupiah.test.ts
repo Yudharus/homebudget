@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { formatRupiah, formatSigned, parseRupiah, groupDigits } from './rupiah'
 import { todayIn } from './dates'
-import { transactionInput, allocationRuleInput } from './schemas'
+import { transactionInput, allocationRuleInput, signInInput } from './schemas'
 
 describe('rupiah', () => {
   it('memformat tanpa desimal', () => {
@@ -31,6 +31,14 @@ describe('dates', () => {
     // 17:30 UTC = 00:30 WIB hari berikutnya
     expect(todayIn('Asia/Jakarta', new Date('2026-12-16T17:30:00Z'))).toBe('2026-12-17')
     expect(todayIn('UTC', new Date('2026-12-16T17:30:00Z'))).toBe('2026-12-16')
+  })
+})
+
+describe('login', () => {
+  it('menerima username atau email', () => {
+    expect(signInInput.parse({ email: 'Admin', password: 'x' }).email).toBe('admin@homebudget.local')
+    expect(signInInput.parse({ email: 'budi@example.com', password: 'x' }).email).toBe('budi@example.com')
+    expect(signInInput.safeParse({ email: 'a b', password: 'x' }).success).toBe(false)
   })
 })
 

@@ -2,6 +2,9 @@ import Link from 'next/link'
 import { ArrowDownLeft, ArrowUpRight, CalendarRange, CircleDashed, PiggyBank, ReceiptText, Wallet } from 'lucide-react'
 import { categoryStyleMap, colorClass } from '@/lib/category-colors'
 import { SpectrumBar } from '@/components/molecules/SpectrumBar'
+import { CashflowTrendChart } from '@/components/organisms/insights/CashflowTrendChart'
+import { TrendingUp } from 'lucide-react'
+import { formatMonthYear } from '@homebudget/shared/dates'
 import { formatDateLong } from '@homebudget/shared/dates'
 import type { BudgetVsActual } from '@homebudget/shared/types'
 import { ButtonLink } from '@/components/atoms/Button'
@@ -21,13 +24,19 @@ export default async function HomePage({ params }: { params: Promise<{ hid: stri
   const { hid } = await params
   const supabase = await createClient()
   const period = await getCurrentPeriod(hid)
-  const [accounts, totals, recent, { data: budget }, categories] = await Promise.all([
+  const [accounts, totals, recent, { data: budget }, categories, { data: trend }] = await Promise.all([
     getAccounts(hid),
     getTotals(hid),
     listTransactions(hid, { pageSize: 8 }),
     supabase.from('v_budget_vs_actual').select('*').eq('budget_period_id', period.budget_period_id),
     getCategories(hid),
+    supabase.from('v_period_summary').select('name, start_date, total_income, total_spent').eq('household_id', hid)
+      .lte('start_date', period.start_date).order('start_date', { ascending: false }).limit(6),
   ])
+  const trendData = (trend ?? []).slice().reverse().map((p) => ({
+    label: formatMonthYear(p.start_date).replace(/ \d{4}$/, '').slice(0, 3),
+    income: Number(p.total_income), spent: Number(p.total_spent), net: Number(p.total_income) - Number(p.total_spent),
+  }))
   const styles = categoryStyleMap(categories)
   const active = accounts.filter((a) => a.is_active)
   const all = `text-label text-primary-ink hover:underline`
@@ -72,6 +81,13 @@ export default async function HomePage({ params }: { params: Promise<{ hid: stri
           </p>
         </div>
       </section>
+
+      {trendData.length > 1 && (
+        <section className="space-y-3">
+          <SectionHeader icon={<TrendingUp />} iconClass="text-cat-sky" title="Arus kas per periode" description="Pemasukan vs pengeluaran, garis = selisih." />
+          <div className="rounded-xl surface p-4 md:p-5"><CashflowTrendChart data={trendData} /></div>
+        </section>
+      )}
 
       <section className="space-y-3">
         <SectionHeader icon={<Wallet />} iconClass="text-cat-lavender" title="Rekening" action={<Link href={`/h/${hid}/accounts`} className={all}>Semua</Link>} />

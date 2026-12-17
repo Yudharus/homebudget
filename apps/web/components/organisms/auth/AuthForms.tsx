@@ -18,8 +18,8 @@ export function SignInForm({ action, next, captcha }: { action: Action; next?: s
   return (
     <form action={formAction} className="space-y-4" noValidate>
       <input type="hidden" name="next" value={next ?? '/'} />
-      <Field label="Email" htmlFor="email" error={err(state, 'email')}>
-        <Input leadingIcon={Mail} id="email" name="email" type="email" autoComplete="email" required aria-invalid={!!err(state, 'email') || undefined} />
+      <Field label="Email atau username" htmlFor="email" error={err(state, 'email')}>
+        <Input leadingIcon={Mail} id="email" name="email" type="text" inputMode="email" autoCapitalize="none" autoComplete="username" required aria-invalid={!!err(state, 'email') || undefined} />
       </Field>
       <Field label="Password" htmlFor="password" error={err(state, 'password')}>
         <Input leadingIcon={Lock} id="password" name="password" type="password" autoComplete="current-password" required aria-invalid={!!err(state, 'password') || undefined} />

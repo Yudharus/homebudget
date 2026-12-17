@@ -99,8 +99,21 @@ export const householdSettingsInput = z.object({
   timezone: z.enum(['Asia/Jakarta', 'Asia/Makassar', 'Asia/Jayapura']),
 })
 
+/** Domain untuk login dengan username: "admin" → admin@homebudget.local. */
+export const USERNAME_EMAIL_DOMAIN = 'homebudget.local'
+export const identifierToEmail = (id: string) => {
+  const v = id.trim().toLowerCase()
+  return v.includes('@') ? v : `${v}@${USERNAME_EMAIL_DOMAIN}`
+}
+
 export const signInInput = z.object({
-  email: z.email('Email tidak valid'),
+  email: z
+    .string()
+    .trim()
+    .min(1, 'Email atau username wajib diisi')
+    .refine((v) => v.includes('@') || /^[a-z0-9._-]{3,32}$/i.test(v), 'Username 3–32 karakter: huruf, angka, titik, - atau _')
+    .transform(identifierToEmail)
+    .pipe(z.email('Email tidak valid')),
   password: z.string().min(1, 'Password wajib diisi'),
 })
 export const signUpInput = z.object({

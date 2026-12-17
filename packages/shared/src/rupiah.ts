@@ -37,3 +37,14 @@ export function groupDigits(input: string): string {
   const digits = input.replace(/\D/g, '').replace(/^0+(?=\d)/, '')
   return digits ? idr.format(Number(digits)) : ''
 }
+
+/** Ringkas untuk sumbu grafik: 12500000 → "12,5 jt", 850000 → "850 rb". */
+export function formatRupiahShort(value: number): string {
+  const n = Math.abs(value)
+  const sign = value < 0 ? '−' : ''
+  const f = (x: number) => new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 }).format(x)
+  if (n >= 1e9) return `${sign}${f(n / 1e9)} M`
+  if (n >= 1e6) return `${sign}${f(n / 1e6)} jt`
+  if (n >= 1e3) return `${sign}${f(n / 1e3)} rb`
+  return `${sign}${f(n)}`
+}

@@ -11,6 +11,8 @@ import { Alert } from '@/components/molecules/Alert'
 import { EmptyState } from '@/components/molecules/EmptyState'
 import { SectionHeader } from '@/components/molecules/SectionHeader'
 import { AllocationDonut } from '@/components/organisms/budgets/AllocationDonut'
+import { BudgetVsActualChart } from '@/components/organisms/budgets/BudgetVsActualChart'
+import { BarChart3 } from 'lucide-react'
 import { AddRuleSheet, AllocationRuleTable, PeriodActions, type RuleView } from '@/components/organisms/budgets/BudgetForms'
 import { BudgetList } from '@/components/organisms/budgets/BudgetList'
 import { BudgetSummary } from '@/components/organisms/budgets/BudgetSummary'
@@ -75,6 +77,15 @@ export default async function BudgetsPage({ params, searchParams }: { params: Pr
         <Alert tone="danger" title="Anggaran melebihi pemasukan">
           Kekurangan <Money value={-Number(s.unallocated)} className="font-semibold" />. Kategori bertanda &quot;Belum terdanai&quot; tidak tertutup pemasukan sesuai urutan prioritas.
         </Alert>
+      )}
+
+      {rows.some((r) => !r.parent_id) && (
+        <section className={`${card} p-4 md:p-5`}>
+          <h2 className="mb-3 flex items-center gap-2 text-h3"><BarChart3 aria-hidden size={18} className="text-cat-periwinkle" /> Anggaran vs realisasi</h2>
+          <BudgetVsActualChart data={rows.filter((r) => !r.parent_id).sort((a, b) => Number(b.planned_amount) - Number(a.planned_amount)).map((r) => ({
+            name: r.category_name, planned: Number(r.planned_amount), actual: Number(r.actual_amount),
+            color: styles[r.category_id] ? colorVar(styles[r.category_id].color) : 'var(--primary)' }))} />
+        </section>
       )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">

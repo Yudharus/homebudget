@@ -102,6 +102,23 @@ Buka http://localhost:3000, daftar akun, konfirmasi email, buat household, tamba
 Skenario uji lengkap dari arsip (78 pemeriksaan, `supabase/tests/test_scenario.sql`) butuh `psql`;
 lihat `docs/tests/run_tests.sh`.
 
+## Akun demo (admin)
+
+`supabase/seed/demo-admin.sql` membuat akun login **admin** (`admin@homebudget.local`) beserta data contoh:
+1 household, 9 rekening, kategori kustom (satu diarsipkan), 4 periode anggaran (2 ditutup), aturan alokasi,
+±166 transaksi (pemasukan, pengeluaran, transfer, refund, penyesuaian saldo, dan 2 transaksi dibatalkan).
+Semua transaksi dibuat lewat RPC asli, jadi ledger, audit log, dan health score terisi seperti pemakaian nyata.
+Form login menerima username: `admin` otomatis dibaca sebagai `admin@homebudget.local`.
+
+Password tidak disimpan di repo; berikan lewat variabel lingkungan:
+
+```powershell
+$env:HB_ADMIN_PASSWORD = '<password>'; node supabase/seed/run-demo-admin.mjs --test     # uji di PGlite
+$env:HB_ADMIN_PASSWORD = '<password>'; node supabase/seed/run-demo-admin.mjs --remote   # ke project yang di-link
+```
+
+Menjalankan ulang aman: data household admin dihapus lalu dibuat ulang, akun lain tidak tersentuh.
+
 ## Deploy ke Vercel
 
 1. Import repository di Vercel, set **Root Directory** = `apps/web` (Vercel mengenali pnpm workspace).
