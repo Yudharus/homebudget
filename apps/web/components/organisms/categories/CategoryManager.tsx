@@ -4,6 +4,8 @@ import { FolderTree, Plus, Settings2 } from 'lucide-react'
 import { CATEGORY_ICONS, categoryIcon, categoryIconKey, iconEl, subCategoryIconKey } from '@/lib/category-icons'
 import { IconTile } from '@/components/atoms/IconTile'
 import { IconPicker } from '@/components/molecules/IconPicker'
+import { ColorPicker } from '@/components/molecules/ColorPicker'
+import { CATEGORY_COLORS, COLOR_LABEL, categoryColorKey, colorClass, subCategoryColorKey } from '@/lib/category-colors'
 import { categoryKindLabel } from '@homebudget/shared/labels'
 import type { Category, CategoryKind } from '@homebudget/shared/types'
 import { Badge } from '@/components/atoms/Badge'
@@ -24,6 +26,7 @@ type Action = (s: ActionState, fd: FormData) => Promise<ActionState>
 type Actions = { create: Action; update: Action; remove: Action }
 
 const ICON_OPTIONS = Object.entries(CATEGORY_ICONS).map(([key, Icon]) => ({ key, icon: <Icon strokeWidth={1.75} /> }))
+const COLOR_OPTIONS = CATEGORY_COLORS.map((c) => ({ key: c, label: COLOR_LABEL[c], swatchClass: colorClass[c].solid }))
 
 function AddCategorySheet({ householdId, kind, parents, action }: { householdId: string; kind: CategoryKind; parents: Category[]; action: Action }) {
   const [open, setOpen] = useState(false)
@@ -44,6 +47,7 @@ function AddCategorySheet({ householdId, kind, parents, action }: { householdId:
             options={[{ value: '', label: 'Tanpa induk (kategori utama)', icon: <FolderTree strokeWidth={1.75} /> },
               ...parents.filter((p) => !p.is_archived).map((p) => ({ value: p.id, label: p.name, icon: iconEl(categoryIcon(p)) }))]} />
         </Field>
+        {!parentId && <ColorPicker name="color" label="Warna" options={COLOR_OPTIONS} defaultValue={CATEGORY_COLORS[parents.length % CATEGORY_COLORS.length]} />}
         <IconPicker name="icon" label="Ikon" options={ICON_OPTIONS} defaultValue={kind === 'income' ? 'coins' : kind === 'savings' ? 'piggy' : 'receipt'} />
         {kind === 'expense' && !parentId && (
           <Checkbox name="isEssential" label="Kebutuhan wajib" hint="Dipakai untuk Emergency Fund Planner dan Health Score." />
@@ -55,7 +59,7 @@ function AddCategorySheet({ householdId, kind, parents, action }: { householdId:
   )
 }
 
-function ManageCategorySheet({ householdId, category, isParent, iconKey, actions }: { householdId: string; category: Category; isParent: boolean; iconKey: string; actions: Actions }) {
+function ManageCategorySheet({ householdId, category, isParent, iconKey, colorKey, actions }: { householdId: string; category: Category; isParent: boolean; iconKey: string; colorKey: string; actions: Actions }) {
   const [open, setOpen] = useState(false)
   const [state, formAction] = useActionState(actions.update, initialState)
   const [delState, delAction] = useActionState(actions.remove, initialState)
@@ -71,8 +75,9 @@ function ManageCategorySheet({ householdId, category, isParent, iconKey, actions
           <Field label="Nama" htmlFor={`rn-${category.id}`}>
             <Input id={`rn-${category.id}`} name="name" defaultValue={category.name} required maxLength={60} />
           </Field>
+          {isParent && <ColorPicker name="color" label="Warna" options={COLOR_OPTIONS} defaultValue={colorKey} />}
           <IconPicker name="icon" label="Ikon" options={ICON_OPTIONS} defaultValue={iconKey} />
-          <SubmitButton variant="secondary">Simpan nama & ikon</SubmitButton>
+          <SubmitButton variant="secondary">Simpan perubahan</SubmitButton>
         </form>
         {isParent && category.kind === 'expense' && (
           <form action={formAction} className="flex items-center justify-between gap-3 rounded-md bg-bg-100 px-4 py-3">
@@ -123,20 +128,20 @@ export function CategoryManager({ householdId, categories, actions }: { househol
           return (
             <li key={p.id} className="px-4 py-3">
               <div className="flex items-center gap-3">
-                <IconTile icon={CATEGORY_ICONS[categoryIconKey(p)]} tone={kind === 'income' ? 'income' : kind === 'savings' ? 'primary' : 'expense'} size="md" />
+                <IconTile icon={CATEGORY_ICONS[categoryIconKey(p)]} colorClass={colorClass[categoryColorKey(p)].tile} size="md" />
                 <span className={cn('flex-1 text-body-strong', p.is_archived && 'text-ink-subtle line-through')}>{p.name}</span>
                 {p.is_essential && <Badge tone="primary">Wajib</Badge>}
                 {p.is_archived && <Badge>Arsip</Badge>}
-                <ManageCategorySheet householdId={householdId} category={p} isParent iconKey={categoryIconKey(p)} actions={actions} />
+                <ManageCategorySheet householdId={householdId} category={p} isParent iconKey={categoryIconKey(p)} colorKey={categoryColorKey(p)} actions={actions} />
               </div>
               {subs.length > 0 && (
                 <ul className="mt-2 ml-5 border-l border-line pl-5">
                   {subs.map((s) => (
                     <li key={s.id} className="flex items-center gap-3">
-                      <IconTile icon={CATEGORY_ICONS[subCategoryIconKey(s, p)]} size="sm" />
+                      <IconTile icon={CATEGORY_ICONS[subCategoryIconKey(s, p)]} colorClass={colorClass[subCategoryColorKey(s, p)].tile} size="sm" />
                       <span className={cn('flex-1 text-body-sm text-ink-muted', s.is_archived && 'line-through')}>{s.name}</span>
                       {s.is_archived && <Badge>Arsip</Badge>}
-                      <ManageCategorySheet householdId={householdId} category={s} isParent={false} iconKey={subCategoryIconKey(s, p)} actions={actions} />
+                      <ManageCategorySheet householdId={householdId} category={s} isParent={false} iconKey={subCategoryIconKey(s, p)} colorKey={subCategoryColorKey(s, p)} actions={actions} />
                     </li>
                   ))}
                 </ul>

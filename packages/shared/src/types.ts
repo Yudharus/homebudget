@@ -52,6 +52,7 @@ export interface Category {
   name: string
   is_essential: boolean
   icon: string | null
+  color: string | null
   sort_order: number
   is_archived: boolean
 }

@@ -14,6 +14,7 @@ export function BudgetProgressRow({
   funded = true,
   sub = false,
   icon,
+  iconClass,
 }: {
   name: string
   planned: number
@@ -23,12 +24,13 @@ export function BudgetProgressRow({
   funded?: boolean
   sub?: boolean
   icon?: LucideIcon
+  iconClass?: string
 }) {
   const remaining = planned - actual
   const tone = status === 'over' ? 'danger' : status === 'warning' ? 'warning' : 'neutral'
   return (
     <div className={sub ? 'py-1.5' : 'flex gap-3 px-4 py-3'}>
-      {!sub && icon && <IconTile icon={icon} tone={status === 'over' ? 'danger' : status === 'warning' ? 'warning' : 'neutral'} />}
+      {!sub && icon && <IconTile icon={icon} colorClass={iconClass} tone={status === 'over' ? 'danger' : status === 'warning' ? 'warning' : 'neutral'} />}
       <div className={sub ? '' : 'min-w-0 flex-1 space-y-2'}>
       <div className="flex items-center justify-between gap-3">
         <span className={sub ? 'text-body-sm text-ink-muted' : 'text-body-strong text-ink'}>{name}</span>

@@ -5,6 +5,7 @@ import { Badge } from '@/components/atoms/Badge'
 import { Dropdown } from '@/components/molecules/Dropdown'
 import { CalendarRange, Lock, PieChart as PieIcon, Scale, TrendingDown } from 'lucide-react'
 import { categoryIconKey } from '@/lib/category-icons'
+import { categoryColorKey, categoryStyleMap, colorVar } from '@/lib/category-colors'
 import { Money } from '@/components/atoms/Money'
 import { Alert } from '@/components/molecules/Alert'
 import { EmptyState } from '@/components/molecules/EmptyState'
@@ -53,9 +54,9 @@ export default async function BudgetsPage({ params, searchParams }: { params: Pr
     id: r.id, categoryName: (r.categories as unknown as { name: string } | null)?.name ?? '—', method: r.method as AllocationMethod,
     value: r.value === null ? null : Number(r.value), priority: r.priority, effectiveFrom: r.effective_from, effectiveTo: r.effective_to,
   }))
-  const ruleCategories = categories.filter((c) => !c.parent_id && !c.is_archived && c.kind !== 'income').map((c) => ({ id: c.id, name: c.name, kind: c.kind, icon: categoryIconKey(c) }))
-  const icons = Object.fromEntries(categories.map((c) => [c.id, categoryIconKey(c)]))
-  const donut = rows.filter((r) => !r.parent_id).map((r) => ({ name: r.category_name, value: Number(r.planned_amount) })).sort((a, b) => b.value - a.value)
+  const ruleCategories = categories.filter((c) => !c.parent_id && !c.is_archived && c.kind !== 'income').map((c) => ({ id: c.id, name: c.name, kind: c.kind, icon: categoryIconKey(c), color: categoryColorKey(c) }))
+  const styles = categoryStyleMap(categories)
+  const donut = rows.filter((r) => !r.parent_id).map((r) => ({ name: r.category_name, value: Number(r.planned_amount), color: styles[r.category_id] ? colorVar(styles[r.category_id].color) : undefined })).sort((a, b) => b.value - a.value)
   const card = 'rounded-lg border border-line bg-bg-100'
 
   return (
@@ -79,7 +80,7 @@ export default async function BudgetsPage({ params, searchParams }: { params: Pr
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <section className="space-y-3">
           <SectionHeader icon={<Scale strokeWidth={1.75} />} title="Realisasi per kategori" description="Basis kas: pengeluaran + cicilan − refund." />
-          {rows.length ? <BudgetList rows={rows} subSpend={subSpend} icons={icons} /> : (
+          {rows.length ? <BudgetList rows={rows} subSpend={subSpend} styles={styles} /> : (
             <EmptyState icon={<PiggyBank size={28} />} title="Belum ada alokasi">Tambahkan aturan alokasi, catat pemasukan, lalu tekan &quot;Hitung alokasi&quot;.</EmptyState>
           )}
           {unbudgeted.length > 0 && (

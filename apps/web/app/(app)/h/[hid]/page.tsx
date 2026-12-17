@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowDownLeft, ArrowUpRight, CalendarRange, CircleDashed, PiggyBank, ReceiptText, Wallet } from 'lucide-react'
-import { categoryIconKey } from '@/lib/category-icons'
+import { categoryStyleMap } from '@/lib/category-colors'
 import { formatDateLong } from '@homebudget/shared/dates'
 import type { BudgetVsActual } from '@homebudget/shared/types'
 import { ButtonLink } from '@/components/atoms/Button'
@@ -27,7 +27,7 @@ export default async function HomePage({ params }: { params: Promise<{ hid: stri
     supabase.from('v_budget_vs_actual').select('*').eq('budget_period_id', period.budget_period_id),
     getCategories(hid),
   ])
-  const icons = Object.fromEntries(categories.map((c) => [c.id, categoryIconKey(c)]))
+  const styles = categoryStyleMap(categories)
   const active = accounts.filter((a) => a.is_active)
   const all = `text-label text-primary-ink hover:underline`
 
@@ -64,7 +64,7 @@ export default async function HomePage({ params }: { params: Promise<{ hid: stri
         <section className="space-y-3">
           <SectionHeader icon={<PiggyBank />} title="Anggaran" action={<Link href={`/h/${hid}/budgets`} className={all}>Semua</Link>} />
           {budget?.length ? (
-            <BudgetList rows={budget as BudgetVsActual[]} limit={5} icons={icons} />
+            <BudgetList rows={budget as BudgetVsActual[]} limit={5} styles={styles} />
           ) : (
             <EmptyState icon={<PiggyBank size={28} />} title="Anggaran belum dialokasikan" action={<ButtonLink href={`/h/${hid}/budgets`} size="sm" variant="secondary">Atur anggaran</ButtonLink>}>
               Buat aturan alokasi (persentase, nominal tetap, atau sisa dana), lalu hitung alokasi dari pemasukan periode ini.
@@ -75,7 +75,7 @@ export default async function HomePage({ params }: { params: Promise<{ hid: stri
         <section className="space-y-3">
           <SectionHeader icon={<ReceiptText />} title="Transaksi terbaru" action={<Link href={`/h/${hid}/history`} className={all}>Riwayat</Link>} />
           {recent.rows.length ? (
-            <TransactionList householdId={hid} transactions={recent.rows} grouped={false} />
+            <TransactionList householdId={hid} transactions={recent.rows} grouped={false} styles={styles} />
           ) : (
             <EmptyState icon={<ReceiptText size={28} />} title="Belum ada transaksi"
               action={active.length ? <ButtonLink href={`/h/${hid}/add`} scroll={false} size="sm">Tambah transaksi</ButtonLink> : undefined}>

@@ -118,6 +118,9 @@ lihat `docs/tests/run_tests.sh`.
 - Transaksi tidak pernah dihapus: dibatalkan (void) dengan alasan. Periode yang ditutup tidak bisa diubah.
 - Arah uang tidak pernah hanya warna: pemasukan selalu `+`, pengeluaran selalu `−`, dengan ikon arah.
 - Semua warna, radius, ukuran, dan tipografi berasal dari `tokens.json`; komponen tidak memakai nilai hex.
+- Palet **Sage spectrum** (tokens v2): sage tetap warna aksi utama dan pemasukan, coral untuk pengeluaran,
+  ditambah 8 warna kategori `cat-*` (lavender, sky, amber, teal, rose, peach, lime, periwinkle) untuk ikon kategori,
+  monogram rekening, dan grafik. Warna kategori disimpan di `categories.color`; subkategori mewarisi induknya.
 
 ## Penyesuaian terhadap spesifikasi
 

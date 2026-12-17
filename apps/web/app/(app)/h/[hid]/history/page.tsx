@@ -8,6 +8,7 @@ import { voidTransaction } from '@/lib/actions/transactions'
 import { getAccounts, getCategories, getPeriods } from '@/lib/data'
 import { listTransactions } from '@/lib/transactions'
 import { categoryIconKey, subCategoryIconKey } from '@/lib/category-icons'
+import { categoryColorKey, categoryStyleMap } from '@/lib/category-colors'
 import { History } from 'lucide-react'
 
 export const metadata = { title: 'History' }
@@ -29,6 +30,7 @@ export default async function HistoryPage({ params, searchParams }: { params: Pr
     includeVoided: sp.voided === 'on',
     page,
   })
+  const styles = categoryStyleMap(categories)
   const base = `/h/${hid}/history`
   const hrefFor = (p: number) => {
     const q = new URLSearchParams(Object.entries(sp).filter(([k, v]) => k !== 'page' && v) as [string, string][])
@@ -42,12 +44,12 @@ export default async function HistoryPage({ params, searchParams }: { params: Pr
         basePath={base}
         periods={periods.map((p) => ({ id: p.id, name: p.name, closed: p.status === 'closed' }))}
         accounts={accounts.map((a) => ({ id: a.account_id, name: a.name, type: a.account_type }))}
-        categories={parents.map((p) => ({ id: p.id, name: p.name, icon: categoryIconKey(p),
-          children: categories.filter((c) => c.parent_id === p.id).map((c) => ({ id: c.id, name: c.name, icon: subCategoryIconKey(c, p) })) }))}
+        categories={parents.map((p) => ({ id: p.id, name: p.name, icon: categoryIconKey(p), color: categoryColorKey(p),
+          children: categories.filter((c) => c.parent_id === p.id).map((c) => ({ id: c.id, name: c.name, icon: subCategoryIconKey(c, p), color: styles[c.id].color })) }))}
         values={{ period: sp.period, account: sp.account, category: sp.category, type: sp.type, voided: sp.voided === 'on' }}
       />
       {rows.length ? (
-        <TransactionList householdId={hid} transactions={rows} accountId={sp.account || undefined} voidAction={voidTransaction} />
+        <TransactionList householdId={hid} transactions={rows} accountId={sp.account || undefined} voidAction={voidTransaction} styles={styles} />
       ) : (
         <EmptyState icon={<ReceiptText size={28} />} title="Tidak ada transaksi">Tidak ada transaksi yang cocok dengan filter ini.</EmptyState>
       )}

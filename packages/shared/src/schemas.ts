@@ -66,6 +66,7 @@ export const categoryInput = z.object({
   parentId: z.preprocess((v) => (v === '' ? undefined : v), uuid.optional()),
   isEssential: z.boolean().default(false),
   icon: z.preprocess((v) => (v === '' || v == null ? undefined : v), z.string().regex(/^[a-z0-9]{1,30}$/).optional()),
+  color: z.preprocess((v) => (v === '' || v == null ? undefined : v), z.enum(['lavender', 'sky', 'amber', 'teal', 'rose', 'peach', 'lime', 'periwinkle']).optional()),
 })
 
 export const allocationRuleInput = z

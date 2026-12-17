@@ -5,6 +5,7 @@ import { Checkbox } from '@/components/atoms/Checkbox'
 import { Dropdown, type DropdownOption } from '@/components/molecules/Dropdown'
 import { accountIcons } from '@/lib/account-icons'
 import { CATEGORY_ICONS, iconEl } from '@/lib/category-icons'
+import { colorClass, type CategoryColor } from '@/lib/category-colors'
 
 type Opt = { id: string; name: string }
 const i = (C: typeof Wallet) => <C strokeWidth={1.75} />
@@ -14,7 +15,7 @@ export function HistoryFilters({ basePath, periods, accounts, categories, values
   basePath: string
   periods: (Opt & { closed: boolean })[]
   accounts: (Opt & { type: AccountType })[]
-  categories: { id: string; name: string; icon: string; children: (Opt & { icon: string })[] }[]
+  categories: { id: string; name: string; icon: string; color: CategoryColor; children: (Opt & { icon: string; color: CategoryColor })[] }[]
   values: { period?: string; account?: string; category?: string; type?: string; voided?: boolean }
 }) {
   const periodOpts: DropdownOption[] = [{ value: '', label: 'Semua periode', icon: i(Layers) },
@@ -23,8 +24,8 @@ export function HistoryFilters({ basePath, periods, accounts, categories, values
     ...accounts.map((a) => ({ value: a.id, label: a.name, icon: iconEl(accountIcons[a.type]) }))]
   const categoryOpts: DropdownOption[] = [{ value: '', label: 'Semua kategori', icon: i(Tags) },
     ...categories.flatMap((g) => [
-      { value: g.id, label: g.name, icon: iconEl(CATEGORY_ICONS[g.icon]), meta: g.children.length ? 'termasuk sub' : undefined },
-      ...g.children.map((c) => ({ value: c.id, label: c.name, icon: iconEl(CATEGORY_ICONS[c.icon]), keywords: g.name, indent: true })),
+      { value: g.id, label: g.name, icon: iconEl(CATEGORY_ICONS[g.icon], colorClass[g.color].text), meta: g.children.length ? 'termasuk sub' : undefined },
+      ...g.children.map((c) => ({ value: c.id, label: c.name, icon: iconEl(CATEGORY_ICONS[c.icon], colorClass[c.color].text), keywords: g.name, indent: true })),
     ])]
   const typeOpts: DropdownOption[] = [
     { value: '', label: 'Semua jenis', icon: i(Layers) },

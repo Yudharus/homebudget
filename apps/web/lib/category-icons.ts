@@ -56,4 +56,4 @@ export function subCategoryIconKey(c: { icon?: string | null; name: string; kind
 }
 
 /** Elemen ikon siap pakai (untuk props yang menerima ReactNode, mis. opsi Dropdown). */
-export const iconEl = (Icon: LucideIcon | undefined) => (Icon ? createElement(Icon, { strokeWidth: 1.75, 'aria-hidden': true }) : undefined)
+export const iconEl = (Icon: LucideIcon | undefined, className?: string) => (Icon ? createElement(Icon, { strokeWidth: 1.75, 'aria-hidden': true, className }) : undefined)

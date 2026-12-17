@@ -9,6 +9,7 @@ import { Button } from '@/components/atoms/Button'
 import { Input } from '@/components/atoms/Input'
 import { Dropdown } from '@/components/molecules/Dropdown'
 import { CATEGORY_ICONS, iconEl } from '@/lib/category-icons'
+import { colorClass, type CategoryColor } from '@/lib/category-colors'
 import { Field } from '@/components/molecules/Field'
 import { FormStatus } from '@/components/molecules/FormStatus'
 import { Sheet } from '@/components/molecules/Sheet'
@@ -28,7 +29,7 @@ const methodHint: Record<AllocationMethod, string> = {
 
 export function AddRuleSheet({ householdId, categories, defaultFrom, action }: {
   householdId: string
-  categories: { id: string; name: string; kind: string; icon: string }[]
+  categories: { id: string; name: string; kind: string; icon: string; color: CategoryColor }[]
   defaultFrom: string
   action: Action
 }) {
@@ -44,7 +45,7 @@ export function AddRuleSheet({ householdId, categories, defaultFrom, action }: {
         <input type="hidden" name="householdId" value={householdId} />
         <Field label="Kategori induk" htmlFor="rule-cat" error={e.categoryId}>
           <Dropdown id="rule-cat" name="categoryId" label="Kategori induk" placeholder="Pilih kategori" searchPlaceholder="Cari kategori" invalid={!!e.categoryId}
-            options={categories.map((c) => ({ value: c.id, label: c.name, icon: iconEl(CATEGORY_ICONS[c.icon]), meta: c.kind === 'savings' ? 'Tabungan' : undefined }))} />
+            options={categories.map((c) => ({ value: c.id, label: c.name, icon: iconEl(CATEGORY_ICONS[c.icon], colorClass[c.color].text), meta: c.kind === 'savings' ? 'Tabungan' : undefined }))} />
         </Field>
         <Field label="Metode" htmlFor="rule-method" hint={methodHint[method]}>
           <Dropdown id="rule-method" name="method" label="Metode alokasi" value={method} onValueChange={(v) => setMethod(v as AllocationMethod)}

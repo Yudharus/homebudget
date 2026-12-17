@@ -7,6 +7,7 @@ import { AmountField } from '@/components/molecules/AmountField'
 import { Dropdown, type DropdownOption } from '@/components/molecules/Dropdown'
 import { accountIcons } from '@/lib/account-icons'
 import { CATEGORY_ICONS, iconEl } from '@/lib/category-icons'
+import { colorClass, type CategoryColor } from '@/lib/category-colors'
 import type { AccountType } from '@homebudget/shared/types'
 import { CalendarDays, FileText, StickyNote } from 'lucide-react'
 import { Field } from '@/components/molecules/Field'
@@ -19,13 +20,13 @@ import { initialState, type ActionState } from '@/lib/actions/result'
 
 type Kind = 'expense' | 'income' | 'transfer'
 export type AccountOption = { id: string; name: string; type: AccountType; balance: number }
-export type CategoryGroup = { id: string; name: string; icon: string; children: { id: string; name: string; icon: string }[] }
+export type CategoryGroup = { id: string; name: string; icon: string; color: CategoryColor; children: { id: string; name: string; icon: string; color: CategoryColor }[] }
 
 /** Opsi kategori berkelompok: induk lalu subkategorinya (menjorok). */
 export function categoryDropdownOptions(groups: CategoryGroup[]): DropdownOption[] {
   return groups.flatMap((g) => [
-    { value: g.id, label: g.name, icon: iconEl(CATEGORY_ICONS[g.icon]) },
-    ...g.children.map((c) => ({ value: c.id, label: c.name, icon: iconEl(CATEGORY_ICONS[c.icon]), keywords: g.name, indent: true })),
+    { value: g.id, label: g.name, icon: iconEl(CATEGORY_ICONS[g.icon], colorClass[g.color].text) },
+    ...g.children.map((c) => ({ value: c.id, label: c.name, icon: iconEl(CATEGORY_ICONS[c.icon], colorClass[c.color].text), keywords: g.name, indent: true })),
   ])
 }
 

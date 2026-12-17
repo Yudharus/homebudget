@@ -13,7 +13,8 @@ import { AccountSettingsForm, AdjustBalanceForm } from '@/components/organisms/a
 import { TransactionList } from '@/components/organisms/transactions/TransactionList'
 import { adjustBalance, deleteAccount, updateAccount } from '@/lib/actions/accounts'
 import { voidTransaction } from '@/lib/actions/transactions'
-import { getAccounts, getHousehold } from '@/lib/data'
+import { getAccounts, getCategories, getHousehold } from '@/lib/data'
+import { accountColorKey, categoryStyleMap, colorClass } from '@/lib/category-colors'
 import { listTransactions } from '@/lib/transactions'
 import { createClient } from '@/lib/supabase/server'
 
@@ -21,10 +22,11 @@ export default async function AccountDetailPage({ params, searchParams }: { para
   const { hid, id } = await params
   const page = Number((await searchParams).page ?? 1) || 1
   const supabase = await createClient()
-  const [household, balances, { data: account }] = await Promise.all([
+  const [household, balances, { data: account }, categories] = await Promise.all([
     getHousehold(hid),
     getAccounts(hid),
-    supabase.from('accounts').select('id, name, institution, account_type, is_active, include_in_net_worth, opening_balance, opening_balance_date').eq('id', id).eq('household_id', hid).maybeSingle(),
+    supabase.from('accounts').select('id, name, institution, account_type, is_active, include_in_net_worth, opening_balance, opening_balance_date, color').eq('id', id).eq('household_id', hid).maybeSingle(),
+    getCategories(hid),
   ])
   if (!account) notFound()
   const balance = Number(balances.find((b) => b.account_id === id)?.current_balance ?? 0)
@@ -36,7 +38,7 @@ export default async function AccountDetailPage({ params, searchParams }: { para
       <Link href={`/h/${hid}/accounts`} className="inline-flex items-center gap-1 text-label text-ink-muted hover:text-ink"><ChevronLeft size={16} aria-hidden /> Rekening</Link>
       <div className={card}>
         <div className="flex flex-wrap items-center gap-3">
-          <span aria-hidden className="inline-flex h-11 min-w-11 items-center justify-center rounded-md bg-primary-subtle px-2 text-label font-bold tracking-wide text-primary-ink">{monogram(account.institution) ?? (() => { const I = accountIcons[account.account_type as keyof typeof accountIcons]; return <I size={20} strokeWidth={1.75} /> })()}</span>
+          <span aria-hidden className={`inline-flex h-11 min-w-11 items-center justify-center rounded-md px-2 text-label font-bold tracking-wide ${colorClass[accountColorKey(account)].tile}`}>{monogram(account.institution) ?? (() => { const I = accountIcons[account.account_type as keyof typeof accountIcons]; return <I size={20} strokeWidth={1.75} /> })()}</span>
           <h1 className="text-h1">{account.name}</h1>
           <Badge className="gap-1">{(() => { const I = accountIcons[account.account_type as keyof typeof accountIcons]; return <I aria-hidden size={14} /> })()}{accountTypeLabel[account.account_type as keyof typeof accountTypeLabel]}</Badge>
           {!account.is_active && <Badge tone="warning">Nonaktif</Badge>}
@@ -53,7 +55,7 @@ export default async function AccountDetailPage({ params, searchParams }: { para
         <section className="space-y-3">
           <SectionHeader icon={<ReceiptText />} title="Mutasi" />
           {rows.length ? (
-            <TransactionList householdId={hid} transactions={rows} accountId={id} voidAction={voidTransaction} />
+            <TransactionList householdId={hid} transactions={rows} accountId={id} voidAction={voidTransaction} styles={categoryStyleMap(categories)} />
           ) : (
             <EmptyState icon={<ReceiptText size={28} />} title="Belum ada mutasi" />
           )}

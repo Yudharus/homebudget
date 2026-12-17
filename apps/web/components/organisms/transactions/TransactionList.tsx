@@ -7,12 +7,13 @@ import { TransactionRow, type RowDirection } from '@/components/molecules/Transa
 import type { ActionState } from '@/lib/actions/result'
 import { VoidTransactionButton } from './VoidTransactionButton'
 import { ArrowLeftRight, SlidersHorizontal, type LucideIcon } from 'lucide-react'
-import { categoryIcon } from '@/lib/category-icons'
+import { CATEGORY_ICONS, categoryIcon } from '@/lib/category-icons'
+import { colorClass, type CategoryStyle } from '@/lib/category-colors'
 
-type Mapped = { id: string; icon?: LucideIcon; title: string; meta: string; amount: number; direction: RowDirection; date: string; voided: boolean; voidReason: string | null }
+type Mapped = { id: string; icon?: LucideIcon; iconClass?: string; title: string; meta: string; amount: number; direction: RowDirection; date: string; voided: boolean; voidReason: string | null }
 
 /** Pemetaan baris database → props TransactionRow. `accountId` = sudut pandang satu rekening (halaman detail). */
-export function mapTransaction(t: TransactionWithLegs, accountId?: string): Mapped {
+export function mapTransaction(t: TransactionWithLegs, accountId?: string, styles?: Record<string, CategoryStyle>): Mapped {
   const legs = t.ledger_entries ?? []
   const leg = accountId ? legs.find((l) => l.account_id === accountId) : undefined
   const names = legs.map((l) => l.accounts?.name).filter(Boolean)
@@ -33,18 +34,23 @@ export function mapTransaction(t: TransactionWithLegs, accountId?: string): Mapp
   const category = t.categories?.name
   const title = t.description || category || txnTypeLabel[t.type]
   const meta = [accountText, title === category ? null : category, formatDateShort(t.transaction_date)].filter(Boolean).join(' · ')
-  const icon = t.type === 'transfer' ? ArrowLeftRight : t.type === 'adjustment' ? SlidersHorizontal : t.categories ? categoryIcon(t.categories) : undefined
-  return { id: t.id, icon, title, meta, amount, direction, date: t.transaction_date, voided: t.is_void, voidReason: t.void_reason }
+  const style = t.category_id ? styles?.[t.category_id] : undefined
+  const icon = t.type === 'transfer' ? ArrowLeftRight : t.type === 'adjustment' ? SlidersHorizontal
+    : style ? CATEGORY_ICONS[style.icon] : t.categories ? categoryIcon(t.categories) : undefined
+  const iconClass = style && t.type !== 'transfer' && t.type !== 'adjustment' ? colorClass[style.color].tile : undefined
+  return { id: t.id, icon, iconClass, title, meta, amount, direction, date: t.transaction_date, voided: t.is_void, voidReason: t.void_reason }
 }
 
-export function TransactionList({ householdId, transactions, accountId, voidAction, grouped = true }: {
+export function TransactionList({ householdId, transactions, accountId, voidAction, grouped = true, styles }: {
   householdId: string
   transactions: TransactionWithLegs[]
   accountId?: string
   voidAction?: (s: ActionState, fd: FormData) => Promise<ActionState>
   grouped?: boolean
+  /** Ikon & warna per kategori (categoryStyleMap). */
+  styles?: Record<string, CategoryStyle>
 }) {
-  const rows = transactions.map((t) => mapTransaction(t, accountId))
+  const rows = transactions.map((t) => mapTransaction(t, accountId, styles))
   const groups = new Map<string, Mapped[]>()
   for (const r of rows) groups.set(grouped ? r.date : 'all', [...(groups.get(grouped ? r.date : 'all') ?? []), r])
 
@@ -59,6 +65,7 @@ export function TransactionList({ householdId, transactions, accountId, voidActi
                 <TransactionRow
                   title={r.title}
                   icon={r.icon}
+                  iconClass={r.iconClass}
                   meta={r.voided ? `Dibatalkan: ${r.voidReason ?? '-'}` : r.meta}
                   amount={r.amount}
                   direction={r.direction}

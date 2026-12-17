@@ -12,6 +12,7 @@ export async function createCategory(_: ActionState, fd: FormData): Promise<Acti
     parentId: formStr(fd, 'parentId'),
     isEssential: formBool(fd.get('isEssential')),
     icon: formStr(fd, 'icon'),
+    color: formStr(fd, 'color'),
   })
   if (!parsed.success) return invalid(parsed.error)
   const v = parsed.data
@@ -23,6 +24,7 @@ export async function createCategory(_: ActionState, fd: FormData): Promise<Acti
     parent_id: v.parentId ?? null,
     is_essential: v.parentId ? false : v.isEssential,
     icon: v.icon ?? null,
+    color: v.parentId ? null : (v.color ?? null),
   })
   if (error) return dbError(error)
   revalidatePath(`/h/${v.householdId}`, 'layout')
@@ -39,7 +41,10 @@ export async function updateCategory(_: ActionState, fd: FormData): Promise<Acti
     const name = (formStr(fd, 'name') ?? '').trim()
     if (!name || name.length > 60) return { ok: false, message: 'Nama kategori 1–60 karakter.', at: Date.now() }
     const icon = formStr(fd, 'icon')
-    patch = icon && /^[a-z0-9]{1,30}$/.test(icon) ? { name, icon } : { name }
+    const color = formStr(fd, 'color')
+    patch = { name }
+    if (icon && /^[a-z0-9]{1,30}$/.test(icon)) patch.icon = icon
+    if (color && /^[a-z]{1,20}$/.test(color)) patch.color = color
   } else if (op === 'archive') patch = { is_archived: true }
   else if (op === 'unarchive') patch = { is_archived: false }
   else if (op === 'essential') patch = { is_essential: formBool(fd.get('value')) }
