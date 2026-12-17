@@ -8,9 +8,9 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '
 const jetbrains = JetBrains_Mono({ subsets: ['latin'], weight: ['500'], variable: '--font-jetbrains' })
 
 export const metadata: Metadata = {
-  title: { default: 'HomeBudget', template: '%s · HomeBudget' },
+  title: { default: 'Kas Serumah', template: '%s · Kas Serumah' },
   description: 'Manage your money, secure your future, and organize your household.',
-  applicationName: 'HomeBudget',
+  applicationName: 'Kas Serumah',
 }
 
 export async function generateViewport(): Promise<Viewport> {

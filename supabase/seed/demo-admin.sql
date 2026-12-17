@@ -1,5 +1,5 @@
 -- =====================================================================
--- HomeBudget — akun demo "admin" + data contoh untuk semua fitur MVP.
+-- Kas Serumah — akun demo "admin" + data contoh untuk semua fitur MVP.
 -- Jangan dijalankan langsung: pakai `node supabase/seed/run-demo-admin.mjs`
 -- (password diambil dari env HB_ADMIN_PASSWORD, tidak pernah disimpan di repo).
 --

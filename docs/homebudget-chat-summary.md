@@ -1,4 +1,4 @@
-# HomeBudget: Spesifikasi Produk & Teknis
+# Kas Serumah: Spesifikasi Produk & Teknis
 
 | | |
 |---|---|
@@ -9,6 +9,8 @@
 | **Lampiran** | `homebudget-schema.sql`: skema lengkap (tabel, RLS, fungsi RPC, view, job). Sudah diuji di PostgreSQL 16 dengan 78 pemeriksaan skenario. |
 
 > **Tagline:** Manage your money, secure your future, and organize your household.
+
+> **Nama produk:** sejak 17 Des 2026 produk ini bernama **Kas Serumah** (sebelumnya HomeBudget).
 
 > **Status implementasi (18 Des 2026):** tahap MVP sudah selesai dan berjalan. Status per fitur, perubahan dari
 > spesifikasi ini, dan perubahan skema ada di [`IMPLEMENTATION.md`](IMPLEMENTATION.md). Keamanan aplikasi:
@@ -34,7 +36,7 @@
   - B8. Autentikasi dan multi-tenancy (RLS)
   - B9. Permukaan API
   - B10. Frontend: halaman, navigasi, dan pola UI
-  - B11. Design system: HomeBudget Dark
+  - B11. Design system: Kas Serumah Dark
 - **Bagian C: Spesifikasi Teknis per Fitur**
   - C1. Household dan akun
   - C2. Rekening & dompet (ledger)
@@ -69,7 +71,7 @@
 
 ## A1. Ringkasan produk
 
-HomeBudget adalah aplikasi web untuk mengelola seluruh keuangan rumah tangga di satu tempat. Pengguna bisa mencatat pemasukan, membagi anggaran, mencatat pengeluaran, mengelola rekening, memantau utang, menyimpan dokumen penting, dan menilai kesehatan finansial keluarga.
+Kas Serumah adalah aplikasi web untuk mengelola seluruh keuangan rumah tangga di satu tempat. Pengguna bisa mencatat pemasukan, membagi anggaran, mencatat pengeluaran, mengelola rekening, memantau utang, menyimpan dokumen penting, dan menilai kesehatan finansial keluarga.
 
 Fokus utamanya adalah **alokasi anggaran**, bukan sekadar pencatat pengeluaran. Saat pemasukan dicatat, sistem membaginya ke pos-pos yang sudah disepakati. Alokasi ini bersifat **virtual**: uang tidak berpindah rekening secara otomatis. Saldo rekening hanya berubah lewat transaksi yang benar-benar dicatat.
 
@@ -126,7 +128,7 @@ Urutan ini memastikan perhitungan transaksi dan saldo sudah benar sebelum fitur 
 | Layer | Teknologi | Peran | Catatan |
 |---|---|---|---|
 | **Framework web** | Next.js 16 (App Router) + React 19 + TypeScript | UI, Server Components, Server Actions | Next.js 16 mengganti `middleware.ts` menjadi `proxy.ts` yang berjalan di runtime Node.js. Butuh Node.js ≥ 20.9. |
-| **Styling & komponen** | Tailwind CSS v4, shadcn/ui (Radix UI) sebagai *primitives*, Vaul (bottom sheet), lucide-react, Storybook | Atomic Design (atoms → molecules → organisms → templates → pages) | Token dari design system HomeBudget Dark (B11): sage untuk pemasukan dan aksi utama, coral untuk pengeluaran atau jatuh tempo |
+| **Styling & komponen** | Tailwind CSS v4, shadcn/ui (Radix UI) sebagai *primitives*, Vaul (bottom sheet), lucide-react, Storybook | Atomic Design (atoms → molecules → organisms → templates → pages) | Token dari design system Kas Serumah Dark (B11): sage untuk pemasukan dan aksi utama, coral untuk pengeluaran atau jatuh tempo |
 | **Form & validasi** | React Hook Form + Zod | Validasi di client dan server memakai skema yang sama | Skema Zod di `packages/shared` |
 | **Data fetching** | Server Components dan Server Actions; TanStack Query untuk daftar interaktif | Membaca data via view, menulis via RPC | Tidak ada agregasi uang di JavaScript |
 | **Grafik** | Recharts | Tren pemasukan dan pengeluaran, donut alokasi, net worth bulanan | |
@@ -210,7 +212,7 @@ Data produksi **tidak pernah** disalin ke staging. Staging memakai data seed sin
 
 ## B6. Struktur repository (Atomic Design)
 
-Komponen UI disusun dengan **Atomic Design**: *atoms* → *molecules* → *organisms* → *templates* → *pages*. Route App Router di `app/` berperan sebagai **pages**. Nama dan pengelompokan komponen mengikuti design system HomeBudget Dark (lihat B11).
+Komponen UI disusun dengan **Atomic Design**: *atoms* → *molecules* → *organisms* → *templates* → *pages*. Route App Router di `app/` berperan sebagai **pages**. Nama dan pengelompokan komponen mengikuti design system Kas Serumah Dark (lihat B11).
 
 ```text
 homebudget/
@@ -491,9 +493,9 @@ Tipe TypeScript dibuat otomatis dengan `supabase gen types typescript` dan disim
 
 **Pola UI.** Bottom sheet (Vaul) dipakai untuk memilih rekening, kategori, dan filter di mobile. Rekening ditampilkan sebagai chip atau kartu. Tombol tambah transaksi mudah dijangkau satu tangan. Setiap angka ringkasan diberi label yang jelas: **Total saldo rekening** tidak sama dengan **Sisa anggaran**.
 
-## B11. Design system: HomeBudget Dark
+## B11. Design system: Kas Serumah Dark
 
-Design system disimpan sebagai artifact terpisah, **HomeBudget Dark**, yang berisi token, tipografi, komponen dengan preview, dan panduan penggunaan. Strukturnya mengacu pada kategori dokumentasi CollectiveKit (Navigation, Wayfinding, Data Display, Functional Components) yang dipetakan ke lapisan Atomic Design.
+Design system disimpan sebagai artifact terpisah, **Kas Serumah Dark**, yang berisi token, tipografi, komponen dengan preview, dan panduan penggunaan. Strukturnya mengacu pada kategori dokumentasi CollectiveKit (Navigation, Wayfinding, Data Display, Functional Components) yang dipetakan ke lapisan Atomic Design.
 
 | Keputusan | Nilai |
 |---|---|
@@ -1940,4 +1942,4 @@ Yang **belum** diuji di sini: pg_cron dan pg_net (blok `cron` otomatis dilewati 
 - Vercel Community: [Supabase Cloudflare Turnstile dan preview deployment](https://community.vercel.com/t/supabase-cloudflare-turnstile-hostname-matching-doesn-t-cover-vercel-preview-deployment-subdomains/33043)
 - Cloudflare: [Workers Limits](https://developers.cloudflare.com/workers/platform/limits/), [Malicious uploads detection](https://developers.cloudflare.com/waf/detections/malicious-uploads/), [WAF availability](https://developers.cloudflare.com/waf/), [Secrets Store with Workers](https://developers.cloudflare.com/secrets-store/integrations/workers/)
 - SheetJS: [Instalasi Node.js / CDN](https://docs.sheetjs.com/docs/getting-started/installation/nodejs) dan [Issue CVE-2023-30533](https://git.sheetjs.com/sheetjs/sheetjs/issues/2961)
-- Dokumen sumber produk: chat perencanaan HomeBudget (attachment) dan `homebudget-household-financial-planner.md` versi sebelumnya
+- Dokumen sumber produk: chat perencanaan Kas Serumah (attachment) dan `homebudget-household-financial-planner.md` versi sebelumnya

@@ -10,7 +10,7 @@ export function Logo({ className }: { className?: string }) {
         <span className="bg-cat-peach" />
         <span className="bg-cat-lavender" />
       </span>
-      HomeBudget
+      Kas Serumah
     </span>
   )
 }

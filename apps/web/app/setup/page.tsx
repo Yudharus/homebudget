@@ -9,7 +9,7 @@ export default function SetupPage() {
   if (isSupabaseConfigured) redirect('/')
   const code = 'rounded-sm bg-bg-300 px-1.5 py-0.5 font-mono text-code text-ink'
   return (
-    <AuthLayout title="Sambungkan Supabase" subtitle="HomeBudget butuh project Supabase sebagai database dan auth.">
+    <AuthLayout title="Sambungkan Supabase" subtitle="Kas Serumah butuh project Supabase sebagai database dan auth.">
       <ol className="list-decimal space-y-3 pl-5 text-body-sm text-ink-muted">
         <li>Buat project di supabase.com (region Singapore).</li>
         <li>Jalankan migrasi di <span className={code}>supabase/migrations</span> lewat SQL Editor atau <span className={code}>supabase db push</span>.</li>

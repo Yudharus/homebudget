@@ -3,8 +3,8 @@ import type { MetadataRoute } from 'next'
 // PWA: bisa dipasang di layar utama. Data keuangan tidak di-cache offline.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'HomeBudget',
-    short_name: 'HomeBudget',
+    name: 'Kas Serumah',
+    short_name: 'KasSerumah',
     description: 'Kelola keuangan rumah tangga di satu tempat.',
     start_url: '/',
     display: 'standalone',

@@ -1,5 +1,5 @@
 -- =====================================================================
--- HomeBudget — pengerasan keamanan (temuan Supabase security advisor)
+-- Kas Serumah — pengerasan keamanan (temuan Supabase security advisor)
 -- Fungsi baru otomatis mendapat EXECUTE untuk PUBLIC (termasuk anon).
 -- ensure_current_period hanya untuk pengguna login; tutup akses anon.
 -- =====================================================================

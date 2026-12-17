@@ -1,10 +1,10 @@
-# HomeBudget Dark
+# Kas Serumah Dark
 
-Design system untuk **HomeBudget**, aplikasi keuangan rumah tangga (web, mobile-first). Temanya gelap dan tenang: latar **nyaris hitam** dengan sedikit rona hijau (bukan hitam murni `#000`) dengan aksen **hijau sage** yang diredam (bukan hijau neon). Sistem ini dibuat untuk dipakai di Next.js + Tailwind v4 dengan struktur **Atomic Design** (atoms → molecules → organisms → templates → pages).
+Design system untuk **Kas Serumah**, aplikasi keuangan rumah tangga (web, mobile-first). Temanya gelap dan tenang: latar **nyaris hitam** dengan sedikit rona hijau (bukan hitam murni `#000`) dengan aksen **hijau sage** yang diredam (bukan hijau neon). Sistem ini dibuat untuk dipakai di Next.js + Tailwind v4 dengan struktur **Atomic Design** (atoms → molecules → organisms → templates → pages).
 
 > **Versi token: 5** (`packages/design-tokens/tokens.json`, salinan di folder ini). Perubahan sejak v1: palet **Sage spectrum** (v2), **mode terang** (v3), **glass container** (v4), **motion** (v5). Lihat bagian [Pembaruan implementasi](#pembaruan-implementasi-v2v5) di bawah.
 
-> Struktur dokumentasi dan kategori komponen mengacu pada CollectiveKit (Getting Started, Navigation, Wayfinding, Data Display, Functional Components). Nilai token, warna, dan komponen di sini dibuat khusus untuk HomeBudget.
+> Struktur dokumentasi dan kategori komponen mengacu pada CollectiveKit (Getting Started, Navigation, Wayfinding, Data Display, Functional Components). Nilai token, warna, dan komponen di sini dibuat khusus untuk Kas Serumah.
 
 ## Prinsip
 
@@ -60,7 +60,7 @@ Tidak ada peran (owner/admin), tidak ada undangan anggota, dan tidak ada MFA/OTP
 
 ## Ikon
 
-Set ikon **lucide-react**, stroke 1,75, ukuran 20px (16px di badge dan tag, 24px di bottom nav dan FAB). Warna ikon mengikuti teks (`currentColor`). Belum ada logo resmi HomeBudget, jadi untuk sementara wordmark berupa teks "HomeBudget" (h3, 700) dengan tanda kotak 2×2 (sage, sky, peach, lavender).
+Set ikon **lucide-react**, stroke 1,75, ukuran 20px (16px di badge dan tag, 24px di bottom nav dan FAB). Warna ikon mengikuti teks (`currentColor`). Belum ada logo resmi Kas Serumah, jadi untuk sementara wordmark berupa teks "Kas Serumah" (h3, 700) dengan tanda kotak 2×2 (sage, sky, peach, lavender).
 
 Ikon kategori: 57 ikon lucide yang bisa dipilih per kategori (disimpan di `categories.icon`); kategori bawaan mendapat ikon otomatis dari namanya (mis. Wi-Fi, Listrik, BBM, Obat, Gaji). Daftar ada di `apps/web/lib/category-icons.ts`.
 

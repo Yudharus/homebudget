@@ -1,6 +1,6 @@
-# HomeBudget: keamanan aplikasi web
+# Kas Serumah: keamanan aplikasi web
 
-HomeBudget menyimpan data keuangan rumah tangga (saldo, transaksi, utang) dan nantinya dokumen identitas (KTP, KK)
+Kas Serumah menyimpan data keuangan rumah tangga (saldo, transaksi, utang) dan nantinya dokumen identitas (KTP, KK)
 di Document Vault. Dokumen ini menjelaskan model ancaman, kontrol yang sudah diterapkan, temuan pemeriksaan terakhir,
 risiko yang diterima, dan checklist sebelum produksi. Diperbarui: 18 Desember 2026.
 

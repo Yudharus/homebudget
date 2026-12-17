@@ -1,5 +1,5 @@
 -- =====================================================================
--- HomeBudget — skema database awal
+-- Kas Serumah — skema database awal
 -- Target  : Supabase (PostgreSQL 15+)
 -- Lokasi  : supabase/migrations/<timestamp>_init.sql
 -- Catatan : semua uang memakai numeric(18,2); tanggal transaksi memakai

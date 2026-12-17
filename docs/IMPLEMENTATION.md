@@ -1,4 +1,4 @@
-# HomeBudget: status implementasi
+# Kas Serumah: status implementasi
 
 Dokumen ini mencatat apa yang sudah dibangun dari spesifikasi (`homebudget-chat-summary.md`), apa yang berubah
 dari spesifikasi, dan perubahan skema database. Diperbarui: 18 Desember 2026.
@@ -84,6 +84,7 @@ Detail lengkap ada di [`design-system/README.md`](design-system/README.md). Ring
 | Tema | Gelap saja (Phase 1) | Gelap (default) + terang | Permintaan pengguna |
 | Warna rekening | Monogram | Kartu berwarna khas institusi + monogram | Permintaan pengguna; tanpa logo karena merek dagang |
 | Tooling | Storybook, eslint-boundaries, Playwright | Belum | Fase berikutnya |
+| Nama produk | HomeBudget | **Kas Serumah** (tampilan & dokumen); nama paket kode `@homebudget/*`, folder repo, cookie `hb-theme`, dan email demo `admin@homebudget.local` tetap | Permintaan pengguna; identitas teknis tidak diubah agar tidak merusak login & build |
 
 ## 6. Perubahan skema database
 
@@ -127,7 +128,8 @@ Belum ada uji end-to-end otomatis (Playwright).
 | `7dbc877` | Perbaikan legenda diagram alokasi |
 | `32b67a8` | Rekening sebagai kartu dengan warna khas bank |
 | `b115be2` | Pemilih institusi + tambah institusi |
-| (commit ini) | Animasi halus, migrasi pengerasan keamanan, dokumentasi status, design system, dan keamanan |
+| `0dab73b` | Animasi halus, migrasi pengerasan keamanan, dokumentasi status, design system, dan keamanan |
+| (commit ini) | Ganti nama produk menjadi **Kas Serumah** |
 
 ## 9. Langkah berikutnya yang disarankan
 

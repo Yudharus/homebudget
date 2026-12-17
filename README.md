@@ -1,9 +1,9 @@
-# HomeBudget
+# Kas Serumah
 
 > Manage your money, secure your future, and organize your household.
 
-Aplikasi web keuangan rumah tangga (mobile-first) berdasarkan arsip `HomeBudget-arsip.zip`:
-spesifikasi produk & teknis, skema Supabase, dan design system **HomeBudget Dark**.
+Aplikasi web keuangan rumah tangga (mobile-first), **sebelumnya bernama HomeBudget**, berdasarkan arsip `HomeBudget-arsip.zip`:
+spesifikasi produk & teknis, skema Supabase, dan design system **Kas Serumah Dark**.
 
 | Dokumen | Isi |
 |---|---|
