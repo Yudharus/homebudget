@@ -12,3 +12,5 @@ supabase/.branches
 packages/design-tokens/dist
 docs/video/*.mp4
 .claude/settings.local.json
+docs/video/*.webm
+docs/video/.rec*

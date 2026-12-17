@@ -109,6 +109,18 @@ $env:HB_ADMIN_PASSWORD = '<password>'; node supabase/seed/run-demo-admin.mjs --r
 Menjalankan ulang aman (data household admin dibuat ulang, akun lain tidak tersentuh). **Hapus atau ganti password
 akun ini sebelum produksi**, lihat [`docs/SECURITY.md`](docs/SECURITY.md).
 
+## Video promo
+
+Rekaman otomatis dari aplikasi yang berjalan (Playwright + Chrome, `ffmpeg-static`), dengan data akun demo.
+Fitur berlabel "Segera" disembunyikan dan rekaman tidak menyimpan data apa pun.
+
+```powershell
+$env:PROMO_AUTH = "$env:TEMP\kas-serumah-sesi.json"; node scripts/promo/login.mjs   # login sendiri di jendela Chrome
+node scripts/promo/record-story.mjs   # Instagram Story 1080×1920 → docs/video/kas-serumah-story.mp4
+node scripts/promo/record.mjs         # Landscape 1920×1080 → docs/video/kas-serumah-promo.mp4
+Remove-Item $env:PROMO_AUTH           # hapus file sesi setelah selesai
+```
+
 ## Deploy ke Vercel
 
 1. Import repository di Vercel, **Root Directory** = `apps/web`.
