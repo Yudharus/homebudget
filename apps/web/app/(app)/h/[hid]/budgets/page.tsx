@@ -2,8 +2,9 @@ import { PiggyBank } from 'lucide-react'
 import { formatDateLong, todayIn } from '@homebudget/shared/dates'
 import type { AllocationMethod, BudgetVsActual, Category, PeriodSummary } from '@homebudget/shared/types'
 import { Badge } from '@/components/atoms/Badge'
-import { Select } from '@/components/atoms/Select'
-import { Button } from '@/components/atoms/Button'
+import { Dropdown } from '@/components/molecules/Dropdown'
+import { CalendarRange, Lock, PieChart as PieIcon, Scale, TrendingDown } from 'lucide-react'
+import { categoryIconKey } from '@/lib/category-icons'
 import { Money } from '@/components/atoms/Money'
 import { Alert } from '@/components/molecules/Alert'
 import { EmptyState } from '@/components/molecules/EmptyState'
@@ -52,20 +53,18 @@ export default async function BudgetsPage({ params, searchParams }: { params: Pr
     id: r.id, categoryName: (r.categories as unknown as { name: string } | null)?.name ?? '—', method: r.method as AllocationMethod,
     value: r.value === null ? null : Number(r.value), priority: r.priority, effectiveFrom: r.effective_from, effectiveTo: r.effective_to,
   }))
-  const ruleCategories = categories.filter((c) => !c.parent_id && !c.is_archived && c.kind !== 'income')
+  const ruleCategories = categories.filter((c) => !c.parent_id && !c.is_archived && c.kind !== 'income').map((c) => ({ id: c.id, name: c.name, kind: c.kind, icon: categoryIconKey(c) }))
+  const icons = Object.fromEntries(categories.map((c) => [c.id, categoryIconKey(c)]))
   const donut = rows.filter((r) => !r.parent_id).map((r) => ({ name: r.category_name, value: Number(r.planned_amount) })).sort((a, b) => b.value - a.value)
   const card = 'rounded-lg border border-line bg-bg-100'
 
   return (
     <div className="space-y-6">
-      <SectionHeader as="h1" title="Anggaran" description={`${formatDateLong(s.start_date)} – ${formatDateLong(s.end_date)}`}
+      <SectionHeader as="h1" icon={<PiggyBank />} title="Anggaran" description={`${formatDateLong(s.start_date)} – ${formatDateLong(s.end_date)}`}
         action={
-          <form method="get" className="flex items-center gap-2">
-            <label htmlFor="period" className="sr-only">Periode</label>
-            <Select id="period" name="period" defaultValue={periodId} className="w-36">
-              {periods.map((p) => <option key={p.id} value={p.id}>{p.name}{p.status === 'closed' ? ' (tutup)' : ''}</option>)}
-            </Select>
-            <Button type="submit" variant="secondary" size="sm">Lihat</Button>
+          <form method="get" className="w-44">
+            <Dropdown id="period" name="period" label="Pilih periode" defaultValue={periodId} submitOnChange searchPlaceholder="Cari periode"
+              options={periods.map((p) => ({ value: p.id, label: p.name, icon: p.status === 'closed' ? <Lock strokeWidth={1.75} /> : <CalendarRange strokeWidth={1.75} />, meta: p.status === 'closed' ? 'Tutup' : undefined }))} />
           </form>
         } />
 
@@ -79,13 +78,13 @@ export default async function BudgetsPage({ params, searchParams }: { params: Pr
 
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <section className="space-y-3">
-          <SectionHeader title="Realisasi per kategori" description="Basis kas: pengeluaran + cicilan − refund." />
-          {rows.length ? <BudgetList rows={rows} subSpend={subSpend} /> : (
+          <SectionHeader icon={<Scale strokeWidth={1.75} />} title="Realisasi per kategori" description="Basis kas: pengeluaran + cicilan − refund." />
+          {rows.length ? <BudgetList rows={rows} subSpend={subSpend} icons={icons} /> : (
             <EmptyState icon={<PiggyBank size={28} />} title="Belum ada alokasi">Tambahkan aturan alokasi, catat pemasukan, lalu tekan &quot;Hitung alokasi&quot;.</EmptyState>
           )}
           {unbudgeted.length > 0 && (
             <div className={card}>
-              <p className="px-4 pt-3 text-body-strong">Pengeluaran di luar anggaran</p>
+              <p className="flex items-center gap-2 px-4 pt-3 text-body-strong"><TrendingDown aria-hidden size={18} className="text-expense" /> Pengeluaran di luar anggaran</p>
               <ul className="divide-y divide-line">
                 {unbudgeted.map((u) => (
                   <li key={u.name} className="flex justify-between px-4 py-2 text-body-sm"><span className="text-ink-muted">{u.name}</span><Money value={u.actual} direction="expense" /></li>
@@ -97,13 +96,13 @@ export default async function BudgetsPage({ params, searchParams }: { params: Pr
         <aside className="space-y-6">
           {donut.some((d) => d.value > 0) && (
             <section className={`${card} p-4`}>
-              <h2 className="mb-3 text-h3">Alokasi</h2>
+              <h2 className="mb-3 flex items-center gap-2 text-h3"><PieIcon aria-hidden size={18} className="text-ink-muted" /> Alokasi</h2>
               <AllocationDonut data={donut} />
             </section>
           )}
           <section className={card}>
             <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-2">
-              <h2 className="text-h3">Aturan alokasi</h2>
+              <h2 className="flex items-center gap-2 text-h3"><Scale aria-hidden size={18} className="text-ink-muted" /> Aturan alokasi</h2>
               <AddRuleSheet householdId={hid} categories={ruleCategories} defaultFrom={current.start_date} action={createRule} />
             </div>
             <AllocationRuleTable householdId={hid} rules={ruleViews} today={today} endAction={endRule} />

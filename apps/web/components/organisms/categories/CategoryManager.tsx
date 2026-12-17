@@ -1,6 +1,9 @@
 'use client'
 import { useActionState, useEffect, useState } from 'react'
-import { Plus, Settings2 } from 'lucide-react'
+import { FolderTree, Plus, Settings2 } from 'lucide-react'
+import { CATEGORY_ICONS, categoryIcon, categoryIconKey, iconEl, subCategoryIconKey } from '@/lib/category-icons'
+import { IconTile } from '@/components/atoms/IconTile'
+import { IconPicker } from '@/components/molecules/IconPicker'
 import { categoryKindLabel } from '@homebudget/shared/labels'
 import type { Category, CategoryKind } from '@homebudget/shared/types'
 import { Badge } from '@/components/atoms/Badge'
@@ -8,7 +11,7 @@ import { Button } from '@/components/atoms/Button'
 import { Checkbox } from '@/components/atoms/Checkbox'
 import { IconButton } from '@/components/atoms/IconButton'
 import { Input } from '@/components/atoms/Input'
-import { Select } from '@/components/atoms/Select'
+import { Dropdown } from '@/components/molecules/Dropdown'
 import { Field } from '@/components/molecules/Field'
 import { FormStatus } from '@/components/molecules/FormStatus'
 import { SegmentedTabs } from '@/components/molecules/SegmentedTabs'
@@ -19,6 +22,8 @@ import { cn } from '@/lib/cn'
 
 type Action = (s: ActionState, fd: FormData) => Promise<ActionState>
 type Actions = { create: Action; update: Action; remove: Action }
+
+const ICON_OPTIONS = Object.entries(CATEGORY_ICONS).map(([key, Icon]) => ({ key, icon: <Icon strokeWidth={1.75} /> }))
 
 function AddCategorySheet({ householdId, kind, parents, action }: { householdId: string; kind: CategoryKind; parents: Category[]; action: Action }) {
   const [open, setOpen] = useState(false)
@@ -35,11 +40,11 @@ function AddCategorySheet({ householdId, kind, parents, action }: { householdId:
           <Input id="cat-name" name="name" required maxLength={60} />
         </Field>
         <Field label="Induk" htmlFor="cat-parent" hint="Kosongkan untuk membuat kategori induk.">
-          <Select id="cat-parent" name="parentId" value={parentId} onChange={(e) => setParentId(e.target.value)}>
-            <option value="">Tanpa induk (kategori utama)</option>
-            {parents.filter((p) => !p.is_archived).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-          </Select>
+          <Dropdown id="cat-parent" name="parentId" label="Kategori induk" value={parentId} onValueChange={setParentId} searchPlaceholder="Cari kategori"
+            options={[{ value: '', label: 'Tanpa induk (kategori utama)', icon: <FolderTree strokeWidth={1.75} /> },
+              ...parents.filter((p) => !p.is_archived).map((p) => ({ value: p.id, label: p.name, icon: iconEl(categoryIcon(p)) }))]} />
         </Field>
+        <IconPicker name="icon" label="Ikon" options={ICON_OPTIONS} defaultValue={kind === 'income' ? 'coins' : kind === 'savings' ? 'piggy' : 'receipt'} />
         {kind === 'expense' && !parentId && (
           <Checkbox name="isEssential" label="Kebutuhan wajib" hint="Dipakai untuk Emergency Fund Planner dan Health Score." />
         )}
@@ -50,7 +55,7 @@ function AddCategorySheet({ householdId, kind, parents, action }: { householdId:
   )
 }
 
-function ManageCategorySheet({ householdId, category, isParent, actions }: { householdId: string; category: Category; isParent: boolean; actions: Actions }) {
+function ManageCategorySheet({ householdId, category, isParent, iconKey, actions }: { householdId: string; category: Category; isParent: boolean; iconKey: string; actions: Actions }) {
   const [open, setOpen] = useState(false)
   const [state, formAction] = useActionState(actions.update, initialState)
   const [delState, delAction] = useActionState(actions.remove, initialState)
@@ -60,13 +65,14 @@ function ManageCategorySheet({ householdId, category, isParent, actions }: { hou
     <Sheet open={open} onOpenChange={setOpen} title={category.name} description="Kategori yang sudah dipakai transaksi tidak bisa dihapus; arsipkan agar tersembunyi dari form baru tetapi tetap muncul di laporan lama."
       trigger={<IconButton label={`Kelola ${category.name}`} className="size-9"><Settings2 size={18} strokeWidth={1.75} /></IconButton>}>
       <div className="space-y-5">
-        <form action={formAction} className="flex items-end gap-2">
+        <form action={formAction} className="space-y-3">
           {hidden}
           <input type="hidden" name="op" value="rename" />
-          <Field label="Nama" htmlFor={`rn-${category.id}`} className="flex-1">
+          <Field label="Nama" htmlFor={`rn-${category.id}`}>
             <Input id={`rn-${category.id}`} name="name" defaultValue={category.name} required maxLength={60} />
           </Field>
-          <SubmitButton variant="secondary">Ganti</SubmitButton>
+          <IconPicker name="icon" label="Ikon" options={ICON_OPTIONS} defaultValue={iconKey} />
+          <SubmitButton variant="secondary">Simpan nama & ikon</SubmitButton>
         </form>
         {isParent && category.kind === 'expense' && (
           <form action={formAction} className="flex items-center justify-between gap-3 rounded-md bg-bg-100 px-4 py-3">
@@ -116,19 +122,21 @@ export function CategoryManager({ householdId, categories, actions }: { househol
           const subs = ofKind.filter((c) => c.parent_id === p.id)
           return (
             <li key={p.id} className="px-4 py-3">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
+                <IconTile icon={CATEGORY_ICONS[categoryIconKey(p)]} tone={kind === 'income' ? 'income' : kind === 'savings' ? 'primary' : 'expense'} size="md" />
                 <span className={cn('flex-1 text-body-strong', p.is_archived && 'text-ink-subtle line-through')}>{p.name}</span>
                 {p.is_essential && <Badge tone="primary">Wajib</Badge>}
                 {p.is_archived && <Badge>Arsip</Badge>}
-                <ManageCategorySheet householdId={householdId} category={p} isParent actions={actions} />
+                <ManageCategorySheet householdId={householdId} category={p} isParent iconKey={categoryIconKey(p)} actions={actions} />
               </div>
               {subs.length > 0 && (
-                <ul className="mt-1 ml-3 border-l border-line pl-3">
+                <ul className="mt-2 ml-5 border-l border-line pl-5">
                   {subs.map((s) => (
-                    <li key={s.id} className="flex items-center gap-2">
+                    <li key={s.id} className="flex items-center gap-3">
+                      <IconTile icon={CATEGORY_ICONS[subCategoryIconKey(s, p)]} size="sm" />
                       <span className={cn('flex-1 text-body-sm text-ink-muted', s.is_archived && 'line-through')}>{s.name}</span>
                       {s.is_archived && <Badge>Arsip</Badge>}
-                      <ManageCategorySheet householdId={householdId} category={s} isParent={false} actions={actions} />
+                      <ManageCategorySheet householdId={householdId} category={s} isParent={false} iconKey={subCategoryIconKey(s, p)} actions={actions} />
                     </li>
                   ))}
                 </ul>

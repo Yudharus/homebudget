@@ -9,7 +9,7 @@ export async function AddTransaction({ hid, afterSave }: { hid: string; afterSav
   return (
     <TransactionForm
       householdId={hid}
-      accounts={accounts.filter((a) => a.is_active).map((a) => ({ id: a.account_id, name: a.name, balance: Number(a.current_balance) }))}
+      accounts={accounts.filter((a) => a.is_active).map((a) => ({ id: a.account_id, name: a.name, type: a.account_type, balance: Number(a.current_balance) }))}
       expenseCategories={categoryOptions(categories, 'expense')}
       incomeCategories={categoryOptions(categories, 'income')}
       today={todayIn(household.timezone)}

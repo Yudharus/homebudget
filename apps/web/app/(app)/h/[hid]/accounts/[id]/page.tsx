@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ChevronLeft, ReceiptText } from 'lucide-react'
+import { ChevronLeft, ReceiptText, Scale, Settings2 } from 'lucide-react'
+import { accountIcons, monogram } from '@/lib/account-icons'
 import { formatDateLong, todayIn } from '@homebudget/shared/dates'
 import { accountTypeLabel } from '@homebudget/shared/labels'
 import { Badge } from '@/components/atoms/Badge'
@@ -34,9 +35,10 @@ export default async function AccountDetailPage({ params, searchParams }: { para
     <div className="space-y-6">
       <Link href={`/h/${hid}/accounts`} className="inline-flex items-center gap-1 text-label text-ink-muted hover:text-ink"><ChevronLeft size={16} aria-hidden /> Rekening</Link>
       <div className={card}>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <span aria-hidden className="inline-flex h-11 min-w-11 items-center justify-center rounded-md bg-primary-subtle px-2 text-label font-bold tracking-wide text-primary-ink">{monogram(account.institution) ?? (() => { const I = accountIcons[account.account_type as keyof typeof accountIcons]; return <I size={20} strokeWidth={1.75} /> })()}</span>
           <h1 className="text-h1">{account.name}</h1>
-          <Badge>{accountTypeLabel[account.account_type as keyof typeof accountTypeLabel]}</Badge>
+          <Badge className="gap-1">{(() => { const I = accountIcons[account.account_type as keyof typeof accountIcons]; return <I aria-hidden size={14} /> })()}{accountTypeLabel[account.account_type as keyof typeof accountTypeLabel]}</Badge>
           {!account.is_active && <Badge tone="warning">Nonaktif</Badge>}
         </div>
         {account.institution && <p className="text-body-sm text-ink-muted">{account.institution}</p>}
@@ -49,7 +51,7 @@ export default async function AccountDetailPage({ params, searchParams }: { para
 
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
         <section className="space-y-3">
-          <SectionHeader title="Mutasi" />
+          <SectionHeader icon={<ReceiptText />} title="Mutasi" />
           {rows.length ? (
             <TransactionList householdId={hid} transactions={rows} accountId={id} voidAction={voidTransaction} />
           ) : (
@@ -59,11 +61,11 @@ export default async function AccountDetailPage({ params, searchParams }: { para
         </section>
         <aside className="space-y-6">
           <section className={card}>
-            <h2 className="mb-3 text-h3">Rekonsiliasi</h2>
+            <h2 className="mb-3 flex items-center gap-2 text-h3"><Scale aria-hidden size={18} className="text-ink-muted" /> Rekonsiliasi</h2>
             <AdjustBalanceForm householdId={hid} accountId={id} currentBalance={balance} today={today} action={adjustBalance} />
           </section>
           <section className={card}>
-            <h2 className="mb-3 text-h3">Pengaturan rekening</h2>
+            <h2 className="mb-3 flex items-center gap-2 text-h3"><Settings2 aria-hidden size={18} className="text-ink-muted" /> Pengaturan rekening</h2>
             <AccountSettingsForm householdId={hid} account={account} action={updateAccount} deleteAction={deleteAccount} />
           </section>
         </aside>

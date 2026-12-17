@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, SlidersHorizontal } from 'lucide-react'
+import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, SlidersHorizontal, type LucideIcon } from 'lucide-react'
 import { Money } from '@/components/atoms/Money'
 import { cn } from '@/lib/cn'
 
@@ -12,6 +12,7 @@ export function TransactionRow({
   direction,
   voided = false,
   trailing,
+  icon,
 }: {
   title: string
   meta: string
@@ -19,8 +20,10 @@ export function TransactionRow({
   direction: RowDirection
   voided?: boolean
   trailing?: React.ReactNode
+  /** Ikon kategori. Tanpa ini dipakai ikon arah. Arah tetap terbaca dari warna latar dan tanda +/−. */
+  icon?: LucideIcon
 }) {
-  const Icon = direction === 'income' ? ArrowDownLeft : direction === 'expense' ? ArrowUpRight : direction === 'transfer' ? ArrowLeftRight : SlidersHorizontal
+  const Icon = icon ?? (direction === 'income' ? ArrowDownLeft : direction === 'expense' ? ArrowUpRight : direction === 'transfer' ? ArrowLeftRight : SlidersHorizontal)
   const icBg = direction === 'income' ? 'bg-primary-subtle text-income' : direction === 'expense' ? 'bg-expense-subtle text-expense' : 'bg-bg-300 text-ink-muted'
   const moneyDir = direction === 'income' ? 'income' : direction === 'expense' ? 'expense' : direction === 'adjustment' ? 'auto' : 'neutral'
   return (

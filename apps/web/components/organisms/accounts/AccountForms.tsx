@@ -1,12 +1,15 @@
 'use client'
 import { useActionState, useEffect, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Building2, CalendarDays, PenLine, Plus, StickyNote } from 'lucide-react'
 import { accountTypeLabel } from '@homebudget/shared/labels'
 import { formatRupiah } from '@homebudget/shared/rupiah'
 import { Button } from '@/components/atoms/Button'
 import { Checkbox } from '@/components/atoms/Checkbox'
 import { Input } from '@/components/atoms/Input'
-import { Select } from '@/components/atoms/Select'
+import { Dropdown } from '@/components/molecules/Dropdown'
+import { accountIcons } from '@/lib/account-icons'
+import { iconEl } from '@/lib/category-icons'
+import type { AccountType } from '@homebudget/shared/types'
 import { AmountField } from '@/components/molecules/AmountField'
 import { Field } from '@/components/molecules/Field'
 import { FormStatus } from '@/components/molecules/FormStatus'
@@ -30,16 +33,15 @@ export function AddAccountSheet({ householdId, today, action, defaultOpen = fals
       <form key={key} action={formAction} className="space-y-4">
         <input type="hidden" name="householdId" value={householdId} />
         <Field label="Nama rekening" htmlFor="acc-name" hint="Contoh: BCA Suami, Cash, GoPay" error={e.name}>
-          <Input id="acc-name" name="name" required maxLength={60} />
+          <Input leadingIcon={PenLine} id="acc-name" name="name" required maxLength={60} />
         </Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Jenis" htmlFor="acc-type" error={e.accountType}>
-            <Select id="acc-type" name="accountType" defaultValue="bank">
-              {Object.entries(accountTypeLabel).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </Select>
+            <Dropdown id="acc-type" name="accountType" label="Jenis rekening" defaultValue="bank"
+              options={(Object.keys(accountTypeLabel) as AccountType[]).map((v) => ({ value: v, label: accountTypeLabel[v], icon: iconEl(accountIcons[v]) }))} />
           </Field>
           <Field label="Institusi" htmlFor="acc-inst" hint="Opsional." error={e.institution}>
-            <Input id="acc-inst" name="institution" list="institutions" maxLength={60} />
+            <Input leadingIcon={Building2} id="acc-inst" name="institution" list="institutions" maxLength={60} />
             <datalist id="institutions">{INSTITUTIONS.map((i) => <option key={i} value={i} />)}</datalist>
           </Field>
         </div>
@@ -48,7 +50,7 @@ export function AddAccountSheet({ householdId, today, action, defaultOpen = fals
             <AmountField id="acc-open" name="openingBalance" allowNegative invalid={!!e.openingBalance} />
           </Field>
           <Field label="Per tanggal" htmlFor="acc-date" error={e.openingBalanceDate}>
-            <Input id="acc-date" name="openingBalanceDate" type="date" required defaultValue={today} />
+            <Input leadingIcon={CalendarDays} id="acc-date" name="openingBalanceDate" type="date" required defaultValue={today} />
           </Field>
         </div>
         <Checkbox name="includeInNetWorth" defaultChecked label="Hitung di Net Worth" hint="Kartu kredit bersaldo negatif dihitung sebagai kewajiban." />
@@ -74,10 +76,10 @@ export function AccountSettingsForm({ householdId, account, action, deleteAction
         <input type="hidden" name="accountId" value={account.id} />
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Nama" htmlFor="set-name" error={state.errors?.name}>
-            <Input id="set-name" name="name" defaultValue={account.name} required maxLength={60} />
+            <Input leadingIcon={PenLine} id="set-name" name="name" defaultValue={account.name} required maxLength={60} />
           </Field>
           <Field label="Institusi" htmlFor="set-inst">
-            <Input id="set-inst" name="institution" defaultValue={account.institution ?? ''} maxLength={60} />
+            <Input leadingIcon={Building2} id="set-inst" name="institution" defaultValue={account.institution ?? ''} maxLength={60} />
           </Field>
         </div>
         <Checkbox name="isActive" defaultChecked={account.is_active} label="Rekening aktif" hint="Rekening nonaktif tidak bisa dipakai untuk transaksi baru, riwayatnya tetap ada." />
@@ -111,11 +113,11 @@ export function AdjustBalanceForm({ householdId, accountId, currentBalance, toda
           <AmountField id="adj-bal" name="actualBalance" allowNegative required defaultValue={currentBalance} invalid={!!e.actualBalance} />
         </Field>
         <Field label="Per tanggal" htmlFor="adj-date" error={e.asOf}>
-          <Input id="adj-date" name="asOf" type="date" required defaultValue={today} />
+          <Input leadingIcon={CalendarDays} id="adj-date" name="asOf" type="date" required defaultValue={today} />
         </Field>
       </div>
       <Field label="Catatan" htmlFor="adj-note" hint="Opsional.">
-        <Input id="adj-note" name="note" maxLength={200} />
+        <Input leadingIcon={StickyNote} id="adj-note" name="note" maxLength={200} />
       </Field>
       <FormStatus state={state} />
       <SubmitButton variant="secondary">Rekonsiliasi saldo</SubmitButton>

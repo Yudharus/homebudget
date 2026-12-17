@@ -51,6 +51,7 @@ export interface Category {
   kind: CategoryKind
   name: string
   is_essential: boolean
+  icon: string | null
   sort_order: number
   is_archived: boolean
 }
@@ -123,6 +124,6 @@ export interface TransactionWithLegs {
   is_void: boolean
   void_reason: string | null
   category_id: string | null
-  categories: { name: string } | null
+  categories: { name: string; icon: string | null; kind: CategoryKind } | null
   ledger_entries: LedgerLeg[]
 }

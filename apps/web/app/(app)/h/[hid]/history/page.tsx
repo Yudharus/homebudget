@@ -7,6 +7,8 @@ import { TransactionList } from '@/components/organisms/transactions/Transaction
 import { voidTransaction } from '@/lib/actions/transactions'
 import { getAccounts, getCategories, getPeriods } from '@/lib/data'
 import { listTransactions } from '@/lib/transactions'
+import { categoryIconKey, subCategoryIconKey } from '@/lib/category-icons'
+import { History } from 'lucide-react'
 
 export const metadata = { title: 'History' }
 
@@ -35,12 +37,13 @@ export default async function HistoryPage({ params, searchParams }: { params: Pr
   }
   return (
     <div className="space-y-6">
-      <SectionHeader as="h1" title="Riwayat transaksi" description="Transaksi tidak dihapus: batalkan dengan alasan, lalu catat ulang bila perlu." />
+      <SectionHeader as="h1" icon={<History />} title="Riwayat transaksi" description="Transaksi tidak dihapus: batalkan dengan alasan, lalu catat ulang bila perlu." />
       <HistoryFilters
         basePath={base}
-        periods={periods.map((p) => ({ id: p.id, name: p.name }))}
-        accounts={accounts.map((a) => ({ id: a.account_id, name: a.name }))}
-        categories={parents.map((p) => ({ id: p.id, name: `${p.name}`, children: categories.filter((c) => c.parent_id === p.id) }))}
+        periods={periods.map((p) => ({ id: p.id, name: p.name, closed: p.status === 'closed' }))}
+        accounts={accounts.map((a) => ({ id: a.account_id, name: a.name, type: a.account_type }))}
+        categories={parents.map((p) => ({ id: p.id, name: p.name, icon: categoryIconKey(p),
+          children: categories.filter((c) => c.parent_id === p.id).map((c) => ({ id: c.id, name: c.name, icon: subCategoryIconKey(c, p) })) }))}
         values={{ period: sp.period, account: sp.account, category: sp.category, type: sp.type, voided: sp.voided === 'on' }}
       />
       {rows.length ? (

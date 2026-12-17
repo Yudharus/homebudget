@@ -1,36 +1,33 @@
-import { Banknote, CreditCard, Landmark, LineChart, Wallet, CircleDashed } from 'lucide-react'
-import type { AccountType } from '@homebudget/shared/types'
+import type { LucideIcon } from 'lucide-react'
 import { Money } from '@/components/atoms/Money'
 import { cn } from '@/lib/cn'
 
-export const accountIcons: Record<AccountType, typeof Landmark> = {
-  bank: Landmark,
-  e_wallet: Wallet,
-  cash: Banknote,
-  credit_card: CreditCard,
-  investment: LineChart,
-  other: CircleDashed,
-}
-
-/** Kartu rekening ringkas: ikon jenis, nama, institusi, saldo. */
-export function AccountChip({ name, type, institution, balance, inactive = false, className }: {
+/** Kartu rekening: monogram institusi, ikon jenis, nama, saldo. */
+export function AccountChip({ name, typeIcon: TypeIcon, typeLabel, mono, institution, balance, inactive = false, className }: {
   name: string
-  type: AccountType
+  typeIcon: LucideIcon
+  typeLabel: string
+  mono: string | null
   institution?: string | null
   balance: number
   inactive?: boolean
   className?: string
 }) {
-  const Icon = accountIcons[type]
   return (
-    <div className={cn('flex min-w-0 flex-col gap-3 rounded-lg border border-line bg-bg-100 p-4', inactive && 'opacity-60', className)}>
-      <div className="flex items-center gap-2 text-ink-muted">
-        <Icon aria-hidden size={18} strokeWidth={1.75} />
-        <span className="truncate text-body-sm">{institution || name}</span>
+    <div className={cn('flex min-w-0 flex-col gap-4 rounded-lg border border-line bg-bg-100 p-4 transition-colors', inactive && 'opacity-60', className)}>
+      <div className="flex items-start justify-between gap-2">
+        <span aria-hidden className="inline-flex h-9 min-w-9 items-center justify-center rounded-md bg-primary-subtle px-2 text-label font-bold tracking-wide text-primary-ink">
+          {mono ?? <TypeIcon size={18} strokeWidth={1.75} />}
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-caption text-ink-subtle">
+          <TypeIcon aria-hidden size={14} strokeWidth={1.75} />
+          {typeLabel}
+        </span>
       </div>
       <div className="min-w-0">
         <p className="truncate text-body-strong text-ink">{name}</p>
-        <Money value={balance} direction={balance < 0 ? 'auto' : 'neutral'} className="text-h3" />
+        {institution && institution !== name && <p className="truncate text-caption text-ink-muted">{institution}</p>}
+        <Money value={balance} direction={balance < 0 ? 'auto' : 'neutral'} className="mt-1 block text-h3" />
       </div>
     </div>
   )

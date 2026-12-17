@@ -3,6 +3,7 @@ import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import type { AccountBalance, BudgetPeriod, Category, Household, PeriodSummary } from '@homebudget/shared/types'
 import { createClient } from '@/lib/supabase/server'
+import { categoryIconKey, subCategoryIconKey } from '@/lib/category-icons'
 
 /** Household aktif. RLS hanya mengembalikan household milik pengguna, selain itu 404. */
 export const getHousehold = cache(async (hid: string) => {
@@ -54,7 +55,7 @@ export const getCategories = cache(async (hid: string) => {
   const supabase = await createClient()
   const { data, error } = await supabase
     .from('categories')
-    .select('id, household_id, parent_id, kind, name, is_essential, sort_order, is_archived')
+    .select('id, household_id, parent_id, kind, name, is_essential, icon, sort_order, is_archived')
     .eq('household_id', hid)
     .order('sort_order')
     .order('name')
@@ -89,6 +90,7 @@ export function categoryOptions(categories: Category[], kind: Category['kind']) 
   return parents.map((p) => ({
     id: p.id,
     name: p.name,
-    children: active.filter((c) => c.parent_id === p.id).map((c) => ({ id: c.id, name: c.name })),
+    icon: categoryIconKey(p),
+    children: active.filter((c) => c.parent_id === p.id).map((c) => ({ id: c.id, name: c.name, icon: subCategoryIconKey(c, p) })),
   }))
 }

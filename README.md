@@ -57,7 +57,9 @@ Prasyarat: Node.js ≥ 20.9 dan pnpm 10 (`npm i -g pnpm`).
 2. Jalankan kedua migrasi **berurutan**. Pilih salah satu cara:
    - **SQL Editor**: buka *SQL Editor*, tempel isi `supabase/migrations/20261217000000_init.sql`, Run;
      lalu lakukan hal yang sama untuk `20261217000100_mvp_support.sql`.
-   - **Supabase CLI**: `npx supabase login`, `npx supabase link --project-ref <ref>`, lalu `npx supabase db push`.
+   - **Supabase CLI** (sudah terpasang sebagai dev dependency): `pnpm exec supabase login`,
+     `pnpm exec supabase link --project-ref <ref>`, lalu `pnpm exec supabase db push --remote`.
+     Tanpa `--remote`, CLI v3 mencoba database lokal (Docker) dan gagal dengan `ECONNREFUSED 127.0.0.1:54322`.
 3. *Authentication → URL Configuration*: set **Site URL** ke `http://localhost:3000`
    dan tambahkan `http://localhost:3000/auth/confirm` ke **Redirect URLs** (nanti tambahkan juga domain produksi).
 4. Opsional: *Database → Extensions* aktifkan `pg_cron` agar periode anggaran dibuat terjadwal.

@@ -6,8 +6,10 @@ import { Badge } from '@/components/atoms/Badge'
 import { TransactionRow, type RowDirection } from '@/components/molecules/TransactionRow'
 import type { ActionState } from '@/lib/actions/result'
 import { VoidTransactionButton } from './VoidTransactionButton'
+import { ArrowLeftRight, SlidersHorizontal, type LucideIcon } from 'lucide-react'
+import { categoryIcon } from '@/lib/category-icons'
 
-type Mapped = { id: string; title: string; meta: string; amount: number; direction: RowDirection; date: string; voided: boolean; voidReason: string | null }
+type Mapped = { id: string; icon?: LucideIcon; title: string; meta: string; amount: number; direction: RowDirection; date: string; voided: boolean; voidReason: string | null }
 
 /** Pemetaan baris database → props TransactionRow. `accountId` = sudut pandang satu rekening (halaman detail). */
 export function mapTransaction(t: TransactionWithLegs, accountId?: string): Mapped {
@@ -31,7 +33,8 @@ export function mapTransaction(t: TransactionWithLegs, accountId?: string): Mapp
   const category = t.categories?.name
   const title = t.description || category || txnTypeLabel[t.type]
   const meta = [accountText, title === category ? null : category, formatDateShort(t.transaction_date)].filter(Boolean).join(' · ')
-  return { id: t.id, title, meta, amount, direction, date: t.transaction_date, voided: t.is_void, voidReason: t.void_reason }
+  const icon = t.type === 'transfer' ? ArrowLeftRight : t.type === 'adjustment' ? SlidersHorizontal : t.categories ? categoryIcon(t.categories) : undefined
+  return { id: t.id, icon, title, meta, amount, direction, date: t.transaction_date, voided: t.is_void, voidReason: t.void_reason }
 }
 
 export function TransactionList({ householdId, transactions, accountId, voidAction, grouped = true }: {
@@ -55,6 +58,7 @@ export function TransactionList({ householdId, transactions, accountId, voidActi
               <li key={r.id}>
                 <TransactionRow
                   title={r.title}
+                  icon={r.icon}
                   meta={r.voided ? `Dibatalkan: ${r.voidReason ?? '-'}` : r.meta}
                   amount={r.amount}
                   direction={r.direction}

@@ -3,8 +3,12 @@ import { useActionState, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { formatRupiah } from '@homebudget/shared/rupiah'
 import { Input } from '@/components/atoms/Input'
-import { Select } from '@/components/atoms/Select'
 import { AmountField } from '@/components/molecules/AmountField'
+import { Dropdown, type DropdownOption } from '@/components/molecules/Dropdown'
+import { accountIcons } from '@/lib/account-icons'
+import { CATEGORY_ICONS, iconEl } from '@/lib/category-icons'
+import type { AccountType } from '@homebudget/shared/types'
+import { CalendarDays, FileText, StickyNote } from 'lucide-react'
 import { Field } from '@/components/molecules/Field'
 import { FormStatus } from '@/components/molecules/FormStatus'
 import { SegmentedTabs } from '@/components/molecules/SegmentedTabs'
@@ -14,25 +18,22 @@ import { ButtonLink } from '@/components/atoms/Button'
 import { initialState, type ActionState } from '@/lib/actions/result'
 
 type Kind = 'expense' | 'income' | 'transfer'
-export type AccountOption = { id: string; name: string; balance: number }
-export type CategoryGroup = { id: string; name: string; children: { id: string; name: string }[] }
+export type AccountOption = { id: string; name: string; type: AccountType; balance: number }
+export type CategoryGroup = { id: string; name: string; icon: string; children: { id: string; name: string; icon: string }[] }
+
+/** Opsi kategori berkelompok: induk lalu subkategorinya (menjorok). */
+export function categoryDropdownOptions(groups: CategoryGroup[]): DropdownOption[] {
+  return groups.flatMap((g) => [
+    { value: g.id, label: g.name, icon: iconEl(CATEGORY_ICONS[g.icon]) },
+    ...g.children.map((c) => ({ value: c.id, label: c.name, icon: iconEl(CATEGORY_ICONS[c.icon]), keywords: g.name, indent: true })),
+  ])
+}
 
 function CategorySelect({ groups, error }: { groups: CategoryGroup[]; error?: string }) {
   return (
     <Field label="Kategori" htmlFor="categoryId" error={error}>
-      <Select id="categoryId" name="categoryId" required defaultValue="" aria-invalid={!!error || undefined}>
-        <option value="" disabled>Pilih kategori</option>
-        {groups.map((g) =>
-          g.children.length ? (
-            <optgroup key={g.id} label={g.name}>
-              <option value={g.id}>{g.name} (umum)</option>
-              {g.children.map((c) => (<option key={c.id} value={c.id}>{c.name}</option>))}
-            </optgroup>
-          ) : (
-            <option key={g.id} value={g.id}>{g.name}</option>
-          ),
-        )}
-      </Select>
+      <Dropdown id="categoryId" name="categoryId" label="Pilih kategori" placeholder="Pilih kategori" searchPlaceholder="Cari kategori"
+        options={categoryDropdownOptions(groups)} invalid={!!error} />
     </Field>
   )
 }
@@ -77,9 +78,7 @@ export function TransactionForm({
     )
   }
   const e = state.errors ?? {}
-  const accountOpts = accounts.map((a) => (
-    <option key={a.id} value={a.id}>{a.name} · {formatRupiah(a.balance)}</option>
-  ))
+  const accountOpts: DropdownOption[] = accounts.map((a) => ({ value: a.id, label: a.name, icon: iconEl(accountIcons[a.type]), meta: formatRupiah(a.balance) }))
 
   return (
     <div className="space-y-4">
@@ -97,14 +96,12 @@ export function TransactionForm({
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={kind === 'income' ? 'Masuk ke rekening' : kind === 'transfer' ? 'Dari rekening' : 'Bayar dari rekening'} htmlFor="accountId" error={e.accountId}>
-            <Select id="accountId" name="accountId" required defaultValue={accounts[0]?.id}>{accountOpts}</Select>
+            <Dropdown id="accountId" name="accountId" label="Pilih rekening" searchPlaceholder="Cari rekening" options={accountOpts} defaultValue={accounts[0]?.id} invalid={!!e.accountId} />
           </Field>
           {kind === 'transfer' ? (
             <Field label="Ke rekening" htmlFor="toAccountId" error={e.toAccountId}>
-              <Select id="toAccountId" name="toAccountId" required defaultValue={accounts[1]?.id ?? ''}>
-                <option value="" disabled>Pilih rekening tujuan</option>
-                {accountOpts}
-              </Select>
+              <Dropdown id="toAccountId" name="toAccountId" label="Rekening tujuan" placeholder="Pilih rekening tujuan" searchPlaceholder="Cari rekening"
+                options={accountOpts} defaultValue={accounts[1]?.id} invalid={!!e.toAccountId} />
             </Field>
           ) : (
             <CategorySelect groups={kind === 'income' ? incomeCategories : expenseCategories} error={e.categoryId} />
@@ -112,14 +109,14 @@ export function TransactionForm({
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Tanggal" htmlFor="date" error={e.date}>
-            <Input id="date" name="date" type="date" required defaultValue={today} max="2100-12-31" />
+            <Input leadingIcon={CalendarDays} id="date" name="date" type="date" required defaultValue={today} max="2100-12-31" />
           </Field>
           <Field label="Keterangan" htmlFor="description" hint="Opsional." error={e.description}>
-            <Input id="description" name="description" maxLength={140} placeholder={kind === 'income' ? 'Gaji Desember' : kind === 'transfer' ? 'Tarik tunai' : 'Bayar Wi-Fi'} />
+            <Input leadingIcon={FileText} id="description" name="description" maxLength={140} placeholder={kind === 'income' ? 'Gaji Desember' : kind === 'transfer' ? 'Tarik tunai' : 'Bayar Wi-Fi'} />
           </Field>
         </div>
         <Field label="Catatan" htmlFor="note" hint="Opsional." error={e.note}>
-          <Input id="note" name="note" maxLength={500} />
+          <Input leadingIcon={StickyNote} id="note" name="note" maxLength={500} />
         </Field>
         {kind === 'transfer' && (
           <p className="text-caption text-ink-subtle">Transfer antar rekening sendiri tidak mengubah total saldo dan tidak dihitung sebagai pengeluaran.</p>

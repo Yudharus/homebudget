@@ -24,3 +24,15 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
 }
+
+/* Scrollbar tipis bertema: samar saat diam, lebih terang saat area di-hover. */
+@layer base {
+  * { scrollbar-width: thin; scrollbar-color: var(--bg-300) transparent; }
+  *:hover { scrollbar-color: var(--line-strong) transparent; }
+  html { scrollbar-color: var(--bg-300) var(--bg-000); }
+  html:hover { scrollbar-color: var(--line-strong) var(--bg-000); }
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}

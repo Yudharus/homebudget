@@ -2,7 +2,9 @@
   "name": "homebudget",
   "private": true,
   "packageManager": "pnpm@10.34.10",
-  "engines": { "node": ">=20.9" },
+  "engines": {
+    "node": ">=20.9"
+  },
   "scripts": {
     "dev": "pnpm --filter @homebudget/design-tokens build && pnpm --filter web dev",
     "build": "pnpm --filter @homebudget/design-tokens build && pnpm --filter web build",
@@ -11,7 +13,10 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "db:test": "node supabase/tests/run-pglite.mjs",
-    "db:push": "supabase db push",
+    "db:push": "supabase db push --remote",
     "db:types": "supabase gen types typescript --linked > packages/shared/src/database.types.ts"
+  },
+  "devDependencies": {
+    "supabase": "^3.7.0"
   }
 }

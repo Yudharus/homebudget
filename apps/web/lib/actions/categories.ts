@@ -11,6 +11,7 @@ export async function createCategory(_: ActionState, fd: FormData): Promise<Acti
     kind: formStr(fd, 'kind'),
     parentId: formStr(fd, 'parentId'),
     isEssential: formBool(fd.get('isEssential')),
+    icon: formStr(fd, 'icon'),
   })
   if (!parsed.success) return invalid(parsed.error)
   const v = parsed.data
@@ -21,6 +22,7 @@ export async function createCategory(_: ActionState, fd: FormData): Promise<Acti
     kind: v.kind,
     parent_id: v.parentId ?? null,
     is_essential: v.parentId ? false : v.isEssential,
+    icon: v.icon ?? null,
   })
   if (error) return dbError(error)
   revalidatePath(`/h/${v.householdId}`, 'layout')
@@ -36,7 +38,8 @@ export async function updateCategory(_: ActionState, fd: FormData): Promise<Acti
   if (op === 'rename') {
     const name = (formStr(fd, 'name') ?? '').trim()
     if (!name || name.length > 60) return { ok: false, message: 'Nama kategori 1–60 karakter.', at: Date.now() }
-    patch = { name }
+    const icon = formStr(fd, 'icon')
+    patch = icon && /^[a-z0-9]{1,30}$/.test(icon) ? { name, icon } : { name }
   } else if (op === 'archive') patch = { is_archived: true }
   else if (op === 'unarchive') patch = { is_archived: false }
   else if (op === 'essential') patch = { is_essential: formBool(fd.get('value')) }

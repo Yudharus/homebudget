@@ -1,13 +1,14 @@
 'use client'
 import { useActionState, useEffect, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { CalendarDays, Coins, Hash, Percent, Plus, Scale, type LucideIcon } from 'lucide-react'
 import { allocationMethodLabel } from '@homebudget/shared/labels'
 import { formatRupiah } from '@homebudget/shared/rupiah'
 import type { AllocationMethod } from '@homebudget/shared/types'
 import { Badge } from '@/components/atoms/Badge'
 import { Button } from '@/components/atoms/Button'
 import { Input } from '@/components/atoms/Input'
-import { Select } from '@/components/atoms/Select'
+import { Dropdown } from '@/components/molecules/Dropdown'
+import { CATEGORY_ICONS, iconEl } from '@/lib/category-icons'
 import { Field } from '@/components/molecules/Field'
 import { FormStatus } from '@/components/molecules/FormStatus'
 import { Sheet } from '@/components/molecules/Sheet'
@@ -17,6 +18,8 @@ import { initialState, type ActionState } from '@/lib/actions/result'
 type Action = (s: ActionState, fd: FormData) => Promise<ActionState>
 export type RuleView = { id: string; categoryName: string; method: AllocationMethod; value: number | null; priority: number; effectiveFrom: string; effectiveTo: string | null }
 
+const methodIcon: Record<AllocationMethod, LucideIcon> = { percentage: Percent, fixed: Coins, remainder: Scale }
+
 const methodHint: Record<AllocationMethod, string> = {
   percentage: 'Persen dari pemasukan periode. Total semua aturan persentase maksimal 100%.',
   fixed: 'Nominal tetap tiap periode, didanai sesuai prioritas.',
@@ -25,7 +28,7 @@ const methodHint: Record<AllocationMethod, string> = {
 
 export function AddRuleSheet({ householdId, categories, defaultFrom, action }: {
   householdId: string
-  categories: { id: string; name: string; kind: string }[]
+  categories: { id: string; name: string; kind: string; icon: string }[]
   defaultFrom: string
   action: Action
 }) {
@@ -40,26 +43,23 @@ export function AddRuleSheet({ householdId, categories, defaultFrom, action }: {
       <form action={formAction} className="space-y-4">
         <input type="hidden" name="householdId" value={householdId} />
         <Field label="Kategori induk" htmlFor="rule-cat" error={e.categoryId}>
-          <Select id="rule-cat" name="categoryId" required defaultValue="">
-            <option value="" disabled>Pilih kategori</option>
-            {categories.map((c) => <option key={c.id} value={c.id}>{c.name}{c.kind === 'savings' ? ' (tabungan)' : ''}</option>)}
-          </Select>
+          <Dropdown id="rule-cat" name="categoryId" label="Kategori induk" placeholder="Pilih kategori" searchPlaceholder="Cari kategori" invalid={!!e.categoryId}
+            options={categories.map((c) => ({ value: c.id, label: c.name, icon: iconEl(CATEGORY_ICONS[c.icon]), meta: c.kind === 'savings' ? 'Tabungan' : undefined }))} />
         </Field>
         <Field label="Metode" htmlFor="rule-method" hint={methodHint[method]}>
-          <Select id="rule-method" name="method" value={method} onChange={(ev) => setMethod(ev.target.value as AllocationMethod)}>
-            {Object.entries(allocationMethodLabel).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-          </Select>
+          <Dropdown id="rule-method" name="method" label="Metode alokasi" value={method} onValueChange={(v) => setMethod(v as AllocationMethod)}
+            options={(Object.keys(allocationMethodLabel) as AllocationMethod[]).map((v) => ({ value: v, label: allocationMethodLabel[v], icon: iconEl(methodIcon[v]) }))} />
         </Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label={method === 'percentage' ? 'Persen (%)' : method === 'fixed' ? 'Nominal (Rp)' : 'Bobot'} htmlFor="rule-value" error={e.value}>
-            <Input id="rule-value" name="value" inputMode="decimal" required={method !== 'remainder'} placeholder={method === 'remainder' ? '1' : method === 'percentage' ? '30' : '1.500.000'} />
+            <Input leadingIcon={methodIcon[method]} id="rule-value" name="value" inputMode="decimal" required={method !== 'remainder'} placeholder={method === 'remainder' ? '1' : method === 'percentage' ? '30' : '1.500.000'} />
           </Field>
           <Field label="Prioritas" htmlFor="rule-prio" hint="Kecil = didanai lebih dulu." error={e.priority}>
-            <Input id="rule-prio" name="priority" type="number" min={1} max={999} defaultValue={100} />
+            <Input leadingIcon={Hash} id="rule-prio" name="priority" type="number" min={1} max={999} defaultValue={100} />
           </Field>
         </div>
         <Field label="Berlaku mulai" htmlFor="rule-from" error={e.effectiveFrom}>
-          <Input id="rule-from" name="effectiveFrom" type="date" required defaultValue={defaultFrom} />
+          <Input leadingIcon={CalendarDays} id="rule-from" name="effectiveFrom" type="date" required defaultValue={defaultFrom} />
         </Field>
         <FormStatus state={state.ok ? initialState : state} />
         <SubmitButton block>Simpan aturan</SubmitButton>

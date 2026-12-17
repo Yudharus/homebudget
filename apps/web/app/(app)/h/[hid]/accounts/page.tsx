@@ -1,4 +1,4 @@
-import { Wallet } from 'lucide-react'
+import { EyeOff, Wallet } from 'lucide-react'
 import { todayIn } from '@homebudget/shared/dates'
 import { Money } from '@/components/atoms/Money'
 import { Alert } from '@/components/molecules/Alert'
@@ -20,7 +20,7 @@ export default async function AccountsPage({ params, searchParams }: { params: P
   const today = todayIn(household.timezone)
   return (
     <div className="space-y-6">
-      <SectionHeader as="h1" title="Rekening & dompet" description="Saldo dihitung dari saldo awal + semua mutasi yang tidak dibatalkan."
+      <SectionHeader as="h1" icon={<Wallet />} title="Rekening & dompet" description="Saldo dihitung dari saldo awal + semua mutasi yang tidak dibatalkan."
         action={<AddAccountSheet householdId={hid} today={today} action={createAccount} defaultOpen={welcome === '1' && accounts.length === 0} />} />
       {welcome === '1' && (
         <Alert tone="success" title={`${household.name} siap dipakai`}>
@@ -38,7 +38,7 @@ export default async function AccountsPage({ params, searchParams }: { params: P
       )}
       {inactive.length > 0 && (
         <section className="space-y-3">
-          <SectionHeader title="Nonaktif" as="h3" />
+          <SectionHeader icon={<EyeOff />} title="Nonaktif" as="h3" />
           <AccountCarousel hid={hid} accounts={inactive} />
         </section>
       )}

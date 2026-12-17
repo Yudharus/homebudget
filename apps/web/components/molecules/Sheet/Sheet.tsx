@@ -1,5 +1,6 @@
 'use client'
 import { Drawer } from 'vaul'
+import { SheetContext, useInSheet } from '@/lib/sheet-context'
 
 /** Bottom sheet (Vaul). Di desktop tampil sebagai panel tengah dengan lebar terbatas. */
 export function Sheet({ open, onOpenChange, title, description, children, trigger }: {
@@ -10,8 +11,10 @@ export function Sheet({ open, onOpenChange, title, description, children, trigge
   children: React.ReactNode
   trigger?: React.ReactNode
 }) {
+  const nested = useInSheet()
+  const Root = nested ? Drawer.NestedRoot : Drawer.Root
   return (
-    <Drawer.Root open={open} onOpenChange={onOpenChange}>
+    <Root open={open} onOpenChange={onOpenChange}>
       {trigger && <Drawer.Trigger asChild>{trigger}</Drawer.Trigger>}
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-0 z-40 bg-scrim" />
@@ -28,9 +31,11 @@ export function Sheet({ open, onOpenChange, title, description, children, trigge
               <Drawer.Description className="sr-only">{title}</Drawer.Description>
             )}
           </div>
-          <div className="overflow-y-auto px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">{children}</div>
+          <div className="overflow-y-auto px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+            <SheetContext.Provider value>{children}</SheetContext.Provider>
+          </div>
         </Drawer.Content>
       </Drawer.Portal>
-    </Drawer.Root>
+    </Root>
   )
 }

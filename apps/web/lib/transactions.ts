@@ -3,7 +3,7 @@ import type { TransactionWithLegs } from '@homebudget/shared/types'
 import { createClient } from '@/lib/supabase/server'
 
 export const TXN_SELECT =
-  'id, type, amount, transaction_date, description, note, is_void, void_reason, category_id, categories(name), ledger_entries(account_id, amount, accounts(name))'
+  'id, type, amount, transaction_date, description, note, is_void, void_reason, category_id, categories(name, icon, kind), ledger_entries(account_id, amount, accounts(name))'
 
 export type TxnFilter = {
   periodId?: string

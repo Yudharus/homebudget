@@ -2,6 +2,8 @@ import { Badge } from '@/components/atoms/Badge'
 import { Money } from '@/components/atoms/Money'
 import { ProgressBar, type ProgressTone } from '@/components/atoms/ProgressBar'
 import { formatRupiah } from '@homebudget/shared/rupiah'
+import type { LucideIcon } from 'lucide-react'
+import { IconTile } from '@/components/atoms/IconTile'
 
 export function BudgetProgressRow({
   name,
@@ -11,6 +13,7 @@ export function BudgetProgressRow({
   status,
   funded = true,
   sub = false,
+  icon,
 }: {
   name: string
   planned: number
@@ -19,11 +22,14 @@ export function BudgetProgressRow({
   status: ProgressTone
   funded?: boolean
   sub?: boolean
+  icon?: LucideIcon
 }) {
   const remaining = planned - actual
   const tone = status === 'over' ? 'danger' : status === 'warning' ? 'warning' : 'neutral'
   return (
-    <div className={sub ? 'py-2 pl-4' : 'space-y-2 px-4 py-3'}>
+    <div className={sub ? 'py-1.5' : 'flex gap-3 px-4 py-3'}>
+      {!sub && icon && <IconTile icon={icon} tone={status === 'over' ? 'danger' : status === 'warning' ? 'warning' : 'neutral'} />}
+      <div className={sub ? '' : 'min-w-0 flex-1 space-y-2'}>
       <div className="flex items-center justify-between gap-3">
         <span className={sub ? 'text-body-sm text-ink-muted' : 'text-body-strong text-ink'}>{name}</span>
         <div className="flex items-center gap-2">
@@ -43,6 +49,7 @@ export function BudgetProgressRow({
           </div>
         </>
       )}
+      </div>
     </div>
   )
 }
