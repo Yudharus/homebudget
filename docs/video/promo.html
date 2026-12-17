@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>HomeBudget promo</title>
+<style>
+@font-face { font-family:"PJS"; src:url(node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); font-weight:500; }
+@font-face { font-family:"PJS"; src:url(node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); font-weight:600; }
+@font-face { font-family:"PJS"; src:url(node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); font-weight:700; }
+@font-face { font-family:"PJS"; src:url(node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); font-weight:800; }
+:root{
+  --bg-000:#070908; --bg-100:#0D110F; --bg-200:#131815; --bg-300:#1B211D; --line:#222A25; --line-strong:#5F6C65;
+  --ink:#E7ECE9; --ink-muted:#A9B4AE; --ink-subtle:#87938C;
+  --sage-300:#A6D9B5; --sage-400:#8DBF9E; --sage-900:#16241C; --on-primary:#070908;
+  --expense:#F0937F; --expense-subtle:#2A1916; --warning:#E6B566; --warning-subtle:#272012;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg-000);color:var(--ink);font-family:"PJS",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.scene{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.over{font-size:30px;letter-spacing:.14em;font-weight:700;color:var(--ink-muted);text-transform:uppercase}
+.mark{display:inline-block;width:44px;height:44px;border-radius:12px;background:var(--sage-400);vertical-align:middle;margin-right:18px}
+.h-xl{font-size:132px;line-height:1;font-weight:800;letter-spacing:-.035em}
+.h-l{font-size:76px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.sage{color:var(--sage-300)} .coral{color:var(--expense)} .muted{color:var(--ink-muted)}
+.line{display:block;will-change:transform,opacity}
+.card{background:var(--bg-100);border:2px solid var(--line);border-radius:40px}
+/* scene 2 */
+.rows{position:absolute;left:90px;right:90px;top:720px;display:flex;flex-direction:column;gap:30px}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:end}
+.row .n{font-size:36px;font-weight:600}
+.row .v{font-size:36px;font-weight:700}
+.track{grid-column:1/-1;height:18px;border-radius:999px;background:var(--bg-300);overflow:hidden}
+.fill{height:100%;border-radius:999px;background:var(--sage-400);width:0}
+/* phone */
+.phone{position:absolute;left:150px;width:780px;top:560px;height:1180px;border-radius:72px;background:var(--bg-000);border:3px solid var(--line-strong);overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.7)}
+.ph-in{padding:56px 44px;display:flex;flex-direction:column;gap:30px}
+.hero{padding:40px;display:flex;flex-direction:column;gap:12px}
+.chips{display:flex;gap:18px}
+.chip{flex:1;padding:22px;border-radius:26px;background:var(--bg-200);border:2px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.chip.on{border-color:var(--sage-400);background:var(--sage-900)}
+.chip .a{font-size:24px;color:var(--ink-muted)} .chip .b{font-size:30px;font-weight:700}
+.tx{display:flex;align-items:center;gap:24px;padding:24px 28px}
+.tx+.tx{border-top:2px solid var(--line)}
+.tx .ic{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:38px;font-weight:700}
+.tx .ic.in{background:var(--sage-900);color:var(--sage-300)} .tx .ic.out{background:var(--expense-subtle);color:var(--expense)}
+.tx .t{flex:1} .tx .t b{display:block;font-size:32px} .tx .t span{font-size:24px;color:var(--ink-muted)}
+.tx .m{font-size:32px;font-weight:700}
+/* scene 4 */
+.ind{display:grid;grid-template-columns:1fr auto;gap:10px 20px;font-size:32px;align-items:center}
+.ind .track{height:14px}
+.pill{display:inline-block;padding:14px 30px;border-radius:999px;font-size:32px;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- SCENE 1: hook -->
+<div class="scene" id="s1">
+  <div style="position:absolute;left:90px;top:560px">
+    <div class="over line" id="s1o"><span class="mark"></span>HomeBudget</div>
+    <div style="height:70px"></div>
+    <span class="h-xl line" id="s1a">Gaji masuk.</span>
+    <span class="h-xl line sage" id="s1b" style="margin-top:12px">Habis ke</span>
+    <span class="h-xl line sage" id="s1c" style="margin-top:12px">mana?</span>
+    <div style="height:70px"></div>
+    <div class="line" id="s1d" style="font-size:40px;line-height:1.4;color:var(--ink-muted);max-width:820px">Atur uang rumah tangga sebelum<br>uangnya mengatur kamu.</div>
+  </div>
+  <svg id="s1coins" width="1080" height="1920" style="position:absolute;inset:0"></svg>
+</div>
+
+<!-- SCENE 2: allocation -->
+<div class="scene" id="s2">
+  <div style="position:absolute;left:90px;right:90px;top:330px">
+    <div class="over line" id="s2o">Alokasi otomatis</div>
+    <div style="height:28px"></div>
+    <div class="h-l line" id="s2t">Gaji dibagi ke pos<br><span class="sage">sebelum terpakai.</span></div>
+    <div style="height:36px"></div>
+    <div class="line" id="s2m" style="display:flex;align-items:baseline;gap:20px"><span style="font-size:34px;color:var(--ink-muted)">Pemasukan</span><span id="s2amt" style="font-size:56px;font-weight:800">Rp0</span></div>
+  </div>
+  <div class="rows" id="rows"></div>
+  <div id="s2end" class="line" style="position:absolute;left:90px;top:1560px;display:flex;align-items:center;gap:20px">
+    <span class="pill" style="background:var(--sage-900);color:var(--sage-300)">✓ Sisa Rp0</span>
+    <span style="font-size:34px;color:var(--ink-muted)">setiap rupiah punya tujuan</span>
+  </div>
+</div>
+
+<!-- SCENE 3: app -->
+<div class="scene" id="s3">
+  <div style="position:absolute;left:90px;right:90px;top:300px">
+    <div class="over line" id="s3o">Satu layar</div>
+    <div style="height:24px"></div>
+    <div class="h-l line" id="s3t">Semua rekening,<br><span class="sage">semua transaksi.</span></div>
+  </div>
+  <div class="phone" id="phone">
+    <div class="ph-in">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-size:24px;color:var(--ink-muted)">Keluarga Budi</div><div style="font-size:32px;font-weight:700">Desember 2026</div></div>
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--sage-900);color:var(--sage-300);display:grid;place-items:center;font-weight:700;font-size:24px">KB</div>
+      </div>
+      <div class="card hero">
+        <div class="over" style="font-size:22px">Total saldo</div>
+        <div id="bal" style="font-size:72px;font-weight:800;letter-spacing:-.02em">Rp0</div>
+        <div style="display:flex;gap:30px;font-size:30px;font-weight:700"><span class="sage">+Rp13.500.000</span><span class="coral">−Rp2.890.000</span></div>
+      </div>
+      <div class="chips" id="chips">
+        <div class="chip on"><span class="a">BCA Suami</span><span class="b">Rp16,47 jt</span></div>
+        <div class="chip"><span class="a">BCA Istri</span><span class="b">Rp8 jt</span></div>
+        <div class="chip"><span class="a">Mandiri</span><span class="b">Rp1,3 jt</span></div>
+      </div>
+      <div class="card" id="txs" style="border-radius:32px;overflow:hidden">
+        <div class="tx"><div class="ic in">↙</div><div class="t"><b>Gaji Desember</b><span>BCA Suami · 1 Des</span></div><div class="m sage">+Rp12.500.000</div></div>
+        <div class="tx"><div class="ic out">↗</div><div class="t"><b>Bayar Wi-Fi</b><span>Kebutuhan Rumah · 3 Des</span></div><div class="m coral">−Rp350.000</div></div>
+        <div class="tx"><div class="ic out">↗</div><div class="t"><b>Token PLN</b><span>Listrik · 5 Des</span></div><div class="m coral">−Rp275.000</div></div>
+        <div class="tx"><div class="ic out">↗</div><div class="t"><b>Cicilan mobil</b><span>Cicilan · 12 Des</span></div><div class="m coral">−Rp2.035.228</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCENE 4: health -->
+<div class="scene" id="s4">
+  <div style="position:absolute;left:90px;right:90px;top:280px">
+    <div class="over line" id="s4o">Financial Health Score</div>
+    <div style="height:24px"></div>
+    <div class="h-l line" id="s4t">Tahu seberapa sehat<br><span class="sage">keuangan keluarga.</span></div>
+  </div>
+  <div class="card line" id="s4card" style="position:absolute;left:90px;right:90px;top:620px;padding:44px 56px">
+    <div style="display:flex;align-items:center;gap:40px">
+      <svg width="400" height="230" viewBox="0 0 400 230">
+        <path d="M30 210 A170 170 0 0 1 370 210" fill="none" stroke="#1B211D" stroke-width="30" stroke-linecap="round"/>
+        <path id="arc" d="M30 210 A170 170 0 0 1 370 210" fill="none" stroke="#8DBF9E" stroke-width="30" stroke-linecap="round" stroke-dasharray="0 600"/>
+        <text id="score" x="200" y="190" text-anchor="middle" fill="#E7ECE9" font-size="104" font-weight="800" font-family="PJS">0</text>
+      </svg>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span class="pill" id="lbl" style="background:var(--sage-900);color:var(--sage-300);align-self:flex-start">Cukup</span>
+        <span style="font-size:30px;color:var(--ink-muted)">5 indikator, rumus transparan</span>
+      </div>
+    </div>
+    <div style="height:28px"></div>
+    <div style="display:flex;flex-direction:column;gap:20px" id="inds"></div>
+  </div>
+  <div class="card line" id="s4ef" style="position:absolute;left:90px;right:90px;top:1430px;padding:40px 56px;display:flex;align-items:center;gap:36px">
+    <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#1B211D" stroke-width="18"/><circle id="ef" cx="75" cy="75" r="62" fill="none" stroke="#E6B566" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 400" transform="rotate(-90 75 75)"/></svg>
+    <div><div class="over" style="font-size:24px">Dana darurat</div><div style="font-size:52px;font-weight:800" id="efv">0,0 bulan</div><div style="font-size:28px;color:var(--ink-muted)">target 6 bulan pengeluaran wajib</div></div>
+  </div>
+</div>
+
+<!-- SCENE 5: outro -->
+<div class="scene" id="s5">
+  <svg id="bars" width="1080" height="1920" style="position:absolute;inset:0"></svg>
+  <div style="position:absolute;left:90px;right:90px;top:820px">
+    <div class="line" id="s5a" style="display:flex;align-items:center;gap:30px">
+      <span style="width:110px;height:110px;border-radius:30px;background:var(--sage-400)"></span>
+      <span style="font-size:124px;font-weight:800;letter-spacing:-.04em">HomeBudget</span>
+    </div>
+    <div style="height:50px"></div>
+    <div class="line" id="s5b" style="font-size:48px;line-height:1.35;font-weight:600">Manage your money,<br>secure your future,<br><span class="sage">organize your household.</span></div>
+    <div style="height:70px"></div>
+    <div class="line" id="s5c"><span class="pill" style="background:var(--sage-400);color:var(--on-primary);font-size:40px;padding:26px 48px">Segera hadir di web</span></div>
+  </div>
+</div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const easeInOut=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const $=id=>document.getElementById(id);
+function rise(el,p,dy=60){el.style.opacity=easeOut(p);el.style.transform=`translateY(${(1-easeOut(p))*dy}px)`;}
+// scene windows [start,end] with 0.45s crossfades
+const S=[['s1',0,3.4],['s2',3.0,8.4],['s3',8.0,12.4],['s4',12.0,16.4],['s5',16.0,20.0]];
+function sceneAlpha(t,a,b){const fi=a===0?1:prog(t,a,a+.45), fo=b>=20?1:1-prog(t,b-.45,b);return Math.min(fi,fo);}
+
+const ALLOC=[['Kontrakan',2000000],['Makanan',2500000],['Tabungan',3000000],['Dana fleksibel',2000000],['Kebutuhan Rumah',1000000],['Orang tua',1000000],['Transportasi',700000],['Kebutuhan WC',300000]];
+const rows=$('rows');
+ALLOC.forEach(([n,v],i)=>{const d=document.createElement('div');d.className='row line';d.innerHTML=`<span class="n">${n}</span><span class="v" id="v${i}">Rp0</span><div class="track"><div class="fill" id="f${i}" style="background:${n==='Tabungan'?'var(--sage-300)':'var(--sage-400)'}"></div></div>`;rows.appendChild(d);});
+const IND=[['Saving ratio',100],['Expense ratio',100],['Dana darurat',43],['Beban utang',83],['Konsistensi tagihan',92]];
+IND.forEach(([n,v],i)=>{const d=document.createElement('div');d.className='ind';d.innerHTML=`<span>${n}</span><b id="iv${i}">0</b><div class="track"><div class="fill" id="if${i}" style="background:${v<60?'var(--warning)':'var(--sage-400)'}"></div></div>`;$('inds').appendChild(d);});
+
+// outro bars pattern (progress pills)
+const bars=$('bars');const BARS=[[90,300,.55,'#8DBF9E'],[90,360,.8,'#A6D9B5'],[90,420,.92,'#E6B566'],[90,480,.35,'#8DBF9E'],[90,1560,.7,'#A6D9B5'],[90,1620,1,'#F0937F'],[90,1680,.48,'#8DBF9E']];
+bars.innerHTML=BARS.map(([x,y,f,c],i)=>`<rect x="${x}" y="${y}" width="900" height="22" rx="11" fill="#131815"/><rect id="b${i}" x="${x}" y="${y}" width="0" height="22" rx="11" fill="${c}"/>`).join('');
+
+function render(t){
+  for(const [id,a,b] of S){const el=$(id);const al=sceneAlpha(t,a,b);el.style.opacity=(t>=a&&t<=b)?al:0;}
+  // S1
+  rise($('s1o'),prog(t,.1,.7),30);rise($('s1a'),prog(t,.35,1.0));rise($('s1b'),prog(t,.9,1.55));rise($('s1c'),prog(t,1.1,1.75));rise($('s1d'),prog(t,1.7,2.4),30);
+  $('s1').style.transform=`scale(${1+prog(t,2.8,3.4)*0.04})`;
+  // S2
+  const t2=t-3.0;
+  rise($('s2o'),prog(t2,.3,.8),30);rise($('s2t'),prog(t2,.45,1.05));rise($('s2m'),prog(t2,.7,1.2),30);
+  $('s2amt').textContent=rp(12500000*easeOut(prog(t2,.8,1.6)));
+  ALLOC.forEach(([n,v],i)=>{const p=easeOut(prog(t2,1.5+i*.22,2.4+i*.22));const r=rows.children[i];r.style.opacity=clamp(prog(t2,1.4+i*.22,1.8+i*.22));r.style.transform=`translateX(${(1-easeOut(prog(t2,1.4+i*.22,1.9+i*.22)))*-40}px)`;$('f'+i).style.width=(v/3000000*100*p)+'%';$('v'+i).textContent=rp(v*p);});
+  rise($('s2end'),prog(t2,4.0,4.5),30);
+  // S3
+  const t3=t-8.0;
+  rise($('s3o'),prog(t3,.3,.8),30);rise($('s3t'),prog(t3,.45,1.05));
+  const ph=easeOut(prog(t3,.4,1.3));$('phone').style.transform=`translateY(${(1-ph)*500}px)`;$('phone').style.opacity=ph;
+  $('bal').textContent=rp(24370000*easeOut(prog(t3,1.1,2.3)));
+  [...$('chips').children].forEach((c,i)=>rise(c,prog(t3,1.4+i*.12,1.9+i*.12),30));
+  [...$('txs').children].forEach((c,i)=>{const p=prog(t3,1.9+i*.28,2.4+i*.28);c.style.opacity=easeOut(p);c.style.transform=`translateX(${(1-easeOut(p))*60}px)`;});
+  // S4
+  const t4=t-12.0;
+  rise($('s4o'),prog(t4,.3,.8),30);rise($('s4t'),prog(t4,.45,1.05));rise($('s4card'),prog(t4,.7,1.3));rise($('s4ef'),prog(t4,1.0,1.6));
+  const sc=79*easeOut(prog(t4,1.1,2.6));const arcLen=Math.PI*170;$('arc').setAttribute('stroke-dasharray',`${arcLen*sc/100} 600`);$('score').textContent=Math.round(sc);
+  $('lbl').style.opacity=prog(t4,2.4,2.8);
+  IND.forEach(([n,v],i)=>{const p=easeOut(prog(t4,1.4+i*.15,2.5+i*.15));$('if'+i).style.width=(v*p)+'%';$('iv'+i).textContent=Math.round(v*p);});
+  const ef=2.6*easeOut(prog(t4,1.5,2.8));$('ef').setAttribute('stroke-dasharray',`${2*Math.PI*62*ef/6} 400`);$('efv').textContent=ef.toFixed(1).replace('.',',')+' bulan';
+  // S5
+  const t5=t-16.0;
+  rise($('s5a'),prog(t5,.3,.9));rise($('s5b'),prog(t5,.7,1.3),40);rise($('s5c'),prog(t5,1.2,1.8),40);
+  BARS.forEach(([x,y,f],i)=>{$('b'+i).setAttribute('width',900*f*easeOut(prog(t5,.4+i*.12,1.6+i*.12)));});
+}
+window.render=render;
+render(0);
+</script>
+</body>
+</html>

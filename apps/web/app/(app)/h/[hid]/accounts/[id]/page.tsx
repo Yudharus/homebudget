@@ -1,0 +1,73 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { ChevronLeft, ReceiptText } from 'lucide-react'
+import { formatDateLong, todayIn } from '@homebudget/shared/dates'
+import { accountTypeLabel } from '@homebudget/shared/labels'
+import { Badge } from '@/components/atoms/Badge'
+import { Money } from '@/components/atoms/Money'
+import { EmptyState } from '@/components/molecules/EmptyState'
+import { Pagination } from '@/components/molecules/Pagination'
+import { SectionHeader } from '@/components/molecules/SectionHeader'
+import { AccountSettingsForm, AdjustBalanceForm } from '@/components/organisms/accounts/AccountForms'
+import { TransactionList } from '@/components/organisms/transactions/TransactionList'
+import { adjustBalance, deleteAccount, updateAccount } from '@/lib/actions/accounts'
+import { voidTransaction } from '@/lib/actions/transactions'
+import { getAccounts, getHousehold } from '@/lib/data'
+import { listTransactions } from '@/lib/transactions'
+import { createClient } from '@/lib/supabase/server'
+
+export default async function AccountDetailPage({ params, searchParams }: { params: Promise<{ hid: string; id: string }>; searchParams: Promise<{ page?: string }> }) {
+  const { hid, id } = await params
+  const page = Number((await searchParams).page ?? 1) || 1
+  const supabase = await createClient()
+  const [household, balances, { data: account }] = await Promise.all([
+    getHousehold(hid),
+    getAccounts(hid),
+    supabase.from('accounts').select('id, name, institution, account_type, is_active, include_in_net_worth, opening_balance, opening_balance_date').eq('id', id).eq('household_id', hid).maybeSingle(),
+  ])
+  if (!account) notFound()
+  const balance = Number(balances.find((b) => b.account_id === id)?.current_balance ?? 0)
+  const { rows, hasNext } = await listTransactions(hid, { accountId: id, includeVoided: true, page, pageSize: 25 })
+  const today = todayIn(household.timezone)
+  const card = 'rounded-lg border border-line bg-bg-100 p-5'
+  return (
+    <div className="space-y-6">
+      <Link href={`/h/${hid}/accounts`} className="inline-flex items-center gap-1 text-label text-ink-muted hover:text-ink"><ChevronLeft size={16} aria-hidden /> Rekening</Link>
+      <div className={card}>
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="text-h1">{account.name}</h1>
+          <Badge>{accountTypeLabel[account.account_type as keyof typeof accountTypeLabel]}</Badge>
+          {!account.is_active && <Badge tone="warning">Nonaktif</Badge>}
+        </div>
+        {account.institution && <p className="text-body-sm text-ink-muted">{account.institution}</p>}
+        <p className="mt-4 overline-label">Saldo saat ini</p>
+        <Money value={balance} direction={balance < 0 ? 'auto' : 'neutral'} className="text-display" />
+        <p className="mt-1 text-caption text-ink-subtle">
+          Saldo awal <Money value={account.opening_balance} muted /> per {formatDateLong(account.opening_balance_date)}
+        </p>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
+        <section className="space-y-3">
+          <SectionHeader title="Mutasi" />
+          {rows.length ? (
+            <TransactionList householdId={hid} transactions={rows} accountId={id} voidAction={voidTransaction} />
+          ) : (
+            <EmptyState icon={<ReceiptText size={28} />} title="Belum ada mutasi" />
+          )}
+          {(page > 1 || hasNext) && <Pagination page={page} hasNext={hasNext} hrefFor={(p) => `/h/${hid}/accounts/${id}?page=${p}`} />}
+        </section>
+        <aside className="space-y-6">
+          <section className={card}>
+            <h2 className="mb-3 text-h3">Rekonsiliasi</h2>
+            <AdjustBalanceForm householdId={hid} accountId={id} currentBalance={balance} today={today} action={adjustBalance} />
+          </section>
+          <section className={card}>
+            <h2 className="mb-3 text-h3">Pengaturan rekening</h2>
+            <AccountSettingsForm householdId={hid} account={account} action={updateAccount} deleteAction={deleteAccount} />
+          </section>
+        </aside>
+      </div>
+    </div>
+  )
+}

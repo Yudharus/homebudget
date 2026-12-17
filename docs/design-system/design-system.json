@@ -1,0 +1,25 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-15T14:08:11Z"
+ },
+ "title": "HomeBudget Dark",
+ "namespace": "HomeBudget",
+ "libraries": [],
+ "sections": {},
+ "groups": [],
+ "assetGroups": {},
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-12-15T14:19:32Z",
+  "via": "Claude chat",
+  "note": "Hapus konsep undangan/multi-anggota: Avatar tanpa grup, AppShell satu akun"
+ }
+}

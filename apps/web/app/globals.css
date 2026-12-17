@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "@homebudget/design-tokens/tokens.css";
+
+@theme {
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html { background: var(--bg-000); }
+  body {
+    @apply bg-bg-000 text-ink font-sans text-body antialiased;
+    min-height: 100dvh;
+  }
+  :focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+  ::selection { background: var(--primary-subtle); color: var(--ink); }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.8); }
+}
+
+@utility tabular { font-variant-numeric: tabular-nums; }
+@utility overline-label { @apply text-overline uppercase text-ink-muted; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}

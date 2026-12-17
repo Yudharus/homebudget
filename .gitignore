@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+dist
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+.vercel
+supabase/.temp
+supabase/.branches
+packages/design-tokens/dist
+docs/video/*.mp4
+.claude/settings.local.json

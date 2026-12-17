@@ -1,0 +1,56 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>HomeBudget Dark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg-000); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .brand { fill:var(--primary); }
+  .tint { fill:var(--primary-subtle); }
+  .deck { fill:var(--bg-300); }
+  .track { fill:var(--bg-000); }
+  .fill { fill:var(--primary); }
+  .fill.light { fill:var(--sage-300); }
+  .fill.warn { fill:var(--warning); }
+  .fill.over { fill:var(--expense); }
+  .coral { fill:var(--expense); }
+  .words { position:absolute; left:var(--space-8); bottom:var(--space-8); max-width:440px; }
+  .name { margin:0; font-size:72px; line-height:.95; font-weight:700; letter-spacing:-0.03em; color:var(--ink); }
+  .tag { margin:var(--space-3) 0 0 2px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      primary (sage-400) 144x248 slab bled off the top · bg-300 deck 288x208 · primary-subtle 176x64 bled off top-right · expense 64x24 once (money out) — about 40% of 960x288
+  arrangement one tall sage slab with a dark deck beside it, bottoms aligned space-6 above the edge, space-4 gutter; tint satellite top-right
+  pattern     pills from "progress bars are the product": six budget bars (8px tall, radius-full) cut into the deck at a space-8 pitch, tracks in the ground bg-000, fills in primary, sage-300, warning, expense
+  scales      sides in space-2 multiples; gutter space-4; pitch space-8; corners radius-lg (16), pills rx 4 (half of 8)
+-->
+<rect class="brand" x="16" y="-24" width="144" height="248" rx="16"/>
+<rect class="coral" x="16" y="240" width="64" height="24" rx="8"/>
+<rect class="tint" x="320" y="-24" width="176" height="64" rx="16"/>
+<rect class="deck" x="176" y="56" width="288" height="208" rx="16"/>
+<rect class="track" x="200" y="84" width="240" height="8" rx="4"/><rect class="fill" x="200" y="84" width="112" height="8" rx="4"/>
+<rect class="track" x="200" y="116" width="240" height="8" rx="4"/><rect class="fill light" x="200" y="116" width="184" height="8" rx="4"/>
+<rect class="track" x="200" y="148" width="240" height="8" rx="4"/><rect class="fill warn" x="200" y="148" width="208" height="8" rx="4"/>
+<rect class="track" x="200" y="180" width="240" height="8" rx="4"/><rect class="fill" x="200" y="180" width="64" height="8" rx="4"/>
+<rect class="track" x="200" y="212" width="240" height="8" rx="4"/><rect class="fill over" x="200" y="212" width="240" height="8" rx="4"/>
+<rect class="track" x="200" y="236" width="240" height="8" rx="4"/><rect class="fill light" x="200" y="236" width="144" height="8" rx="4"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">HomeBudget<br>Dark</h1>
+<p class="tag">Tenang di layar, jelas di angka.</p>
+</div>
+</div>
+</body>
+</html>
